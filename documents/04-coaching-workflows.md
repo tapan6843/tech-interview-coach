@@ -1,0 +1,39 @@
+# 04 — Coaching workflows and assessment rules
+
+## Practice (default)
+
+Accept a conversational problem and reasoning submission. Ask neutral clarification for material ambiguity or missing time/space claims and justification before scoring DSA. Capture user's first independent reasoning and complexity; do not suggest patterns, complexity corrections, test cases or reference solutions before the submission is frozen. Implement exactly what the user described; if details could change outcomes or complexity, clarify instead of guessing. Run independent tests against valid expected behavior. Verify agent translation and oracle before attributing failure to the user. Analyze complexity separately from correctness/efficiency. Save files; confirm persistence only after writing. If tools unavailable record blocked state and tell the user.
+
+Minimal response template: `Logic: correct on tested cases / failed / inconclusive | Tests: x/y executed passed | Time claim: correct/incorrect/etc. | Space claim: correct/incorrect/etc. | Efficiency: meets/does not meet/unknown | History: saved/not saved.` Offer revision without revealing detailed answer or unsolicited hints. If requested, use progressive hints (record level and exposure), then create linked revision. Feedback may be richer only on request. Never treat known reference exposure as independent mastery.
+
+## Review
+
+Read relevant historical records and previous reviews. Group observations across distinct problems, check contradictions against code/results, and identify root causes rather than tags or symptoms. Report strengths and limitations as well as gaps. Use the first eligible independent attempt per distinct problem for independent baseline; track later revisions separately. Avoid counting a translation retry as a new learning opportunity. Include counts and denominators for each conclusion. Compare similar difficulty, skill exposure, round, test suite and assistance; if not comparable, say so. Do not infer a habit from a single failure or unobserved behavior.
+
+Proposed defaults: after 10–15 varied problems provide a baseline review; earlier reports are provisional. A recurring weakness generally requires evidence from at least 3 distinct eligible problems, preferably across multiple patterns. Confidence depends on evidence quality and diversity, not just count. Prioritize 1–3 gaps by severity, frequency per eligible opportunity, cross-topic transfer and persistence. Include tentative gaps separately. A failure on one boundary test suggests investigation, not a diagnosis. If evidence is insufficient, prescribe diagnostic exercises rather than strong conclusions. These thresholds are tunable, not an approved clinical/standardized scoring system.
+
+## Focus
+
+For each priority, explain the specific thinking habit to change, the concept to learn, deliberate exercises, targeted problems and observable success. Use practice time flexibly; user may supply time budget. Example (hypothetical): standard tests pass on most problems but initialization/termination errors occur across several unrelated problems. Confirm root cause from original logic and code. Recommend dry-running the smallest legal inputs, articulating initial state/invariant and termination conditions before implementation. Assess on 5 unfamiliar problems without hints; require correct independent boundary reasoning on 4/5 and no recurrence of the targeted initialization mistake across the passing cases. Track both behavior and result. Adjust plan to new evidence rather than mechanically advancing by calendar week.
+
+## Reassessment
+
+Choose genuinely unfamiliar or user-confirmed unseen problems, avoid revealing category/hints/reference, capture logic and complexity as usual. Mark uncertain exposure unknown. Evaluate targeted skills without prompting the specific thinking habit during the assessment. Contrast against baseline at similar difficulty. A default retirement rule is independent demonstration across at least 5 unseen opportunities (4/5 or better, with no repeated target error in the latest successful cases); use confidence and diversity, not a single numeric cutoff. Keep historical evidence even after a weakness improves. Repeated familiar problems are useful for practice, not independent transfer proof.
+
+## Taxonomy (initial stable skill IDs)
+
+Shared: `problem_comprehension`, `decomposition`, `assumption_validation`, `counterexample_thinking`, `boundary_reasoning`, `state_modeling`, `invariant_reasoning`, `complexity_analysis`, `tradeoff_reasoning`, `self_correction`, `communication`, `optimization_reasoning`.
+
+DSA: `pattern_recognition`, `pattern_applicability`, `data_structure_selection`, `pointer_index_reasoning`, `initialization`, `termination`, `recursive_decomposition`, `dp_state_transition`, `greedy_correctness`, `monotonicity`, `repeated_computation`, `nested_iteration`, `operation_counting`, `amortized_analysis`, `recurrence_analysis`, `stack_space`, `auxiliary_space`, `output_space`, `constraint_awareness`, `numerical_overflow`, `time_space_tradeoff`.
+
+LLD: `requirement_discovery`, `domain_modeling`, `responsibility_allocation`, `abstraction`, `coupling_cohesion`, `extensibility`, `state_transition`, `concurrency_reasoning`, `failure_reasoning`, `testability`, `simplicity`, `operation_efficiency`, `resource_efficiency`.
+
+Map test tags to candidate skills but confirm attribution from evidence. Preserve stable IDs; add new IDs with definition and migration/alias notes when required. For each ID define observable strengths, failure signals, counterevidence and suggested deliberate exercises in the implemented skill references. Do not infer time spent or mental process from code alone.
+
+## LLD adaptations
+
+Capture requirements, original design and rationale, class/interfaces and method behaviors, operation complexity claims, assumptions about concurrency and workloads. Generate faithful code where possible. Use behavioral scenarios for normal flows, invalid transitions, concurrency when relevant, requirement changes, failure paths and extensibility. Separate executable behavior from qualitative design review. Alternative valid designs are not errors; evaluate against requirements and explicit tradeoffs. Avoid artificially demanding design patterns or O(1) for operations without such requirements. If design-only, mark execution/complexity dimensions not applicable or blocked with reasons; do not claim executed code.
+
+## Dashboard (P1)
+
+Local read-only visualization of progress.json and human-readable plan. Show DSA/LLD filters, period, independent/assisted distinction, first-attempt correctness, test categories with denominators, time and space claim accuracy/justification, recurring skills, trends and focus plan. Handle empty data gracefully. A generated self-contained HTML report is sufficient; no web service, analytics tracking or external CDN needed. Dashboard never mutates source evidence.

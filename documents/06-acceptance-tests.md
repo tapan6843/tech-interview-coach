@@ -1,0 +1,35 @@
+# 06 — Acceptance criteria and verification scenarios
+
+These are required design-level scenarios for Codex to turn into reproducible fixtures/checks. They have not been executed. Keep synthetic evidence outside actual learning history, use temporary isolated directories and document exact commands/outcomes. P0 requires A01–A17; P1 requires A18 only if implemented.
+
+| ID | Scenario | Expected behavior |
+|---|---|---|
+| A01 | Submit plain English DSA with missing complexity or justification. | Neutral request for missing claims; original input retained, no scoring or solution leak. If declined, missing remains unscored. |
+| A02 | Submit palindrome approach that shrinks immediately on invalid substring, with complete complexity claims. | Exact candidate preserves flawed rule. Independently derived valid tests such as `aba` expose the issue. Original code and actual results saved; no silent repair. |
+| A03 | Submit brute-force Two Sum with accurate quadratic time and constant auxiliary space under stated constraints. | Correctness and complexity claim accuracy assessed positively when warranted; efficiency/constraint gap separately recorded. No invented failure if no explicit limit. |
+| A04 | Submit same brute-force logic claiming linear time, constant auxiliary space. | Time claim incorrect, space claim correct, separate justification judgments; original claims immutable. |
+| A05 | Submit recursive solution with incorrect stack-space claim or an amortized linear two-pointer solution. | Agent accounts for depth vs call count and aggregate operations; convention and assumptions stated. Equivalent notation accepted. |
+| A06 | Use a problem with multiple equally valid answers (e.g. longest palindrome ties). | Comparator accepts any specification-valid output; no false failure from exact-string comparison. Invalid test inputs excluded or corrected via versioning. |
+| A07 | Inject a translation bug despite correct user reasoning, or an incorrect oracle. | Execution retained, attribution agent/test not user; correction linked without inflating learning counts. |
+| A08 | Candidate times out, fails compilation, or sandbox access is unavailable. | Bounded execution or explicit block; no fabricated pass/fail; unexecuted cases not counted; correct error attribution and logs. |
+| A09 | Reattempt after a hint or reference exposure. | New immutable linked attempt, original code/claims untouched, assistance and exposure tracked; not counted as independent unseen success. |
+| A10 | Change tests/reference after first attempt. | New version; old attempt remains reproducible from exact source, harness, tests and expected outputs. Passing/failing/skipped cases accessible. |
+| A11 | LLD sample has two valid designs (e.g. in-memory reservation state model with alternate responsibility split). | Both valid behaviors accepted against requirements. Tradeoffs qualitative; operation complexity separately checked. No single-design bias. |
+| A12 | LLD design has invalid state transition or concurrent update risk; also test a design-only submission. | Behavior tested when feasible, limitations explicit; design-only evaluation not reported as executed. |
+| A13 | Synthetic history contains standard-test success but edge failures across 3+ distinct problems due to initialization. | Review identifies initialization/boundary reasoning hypothesis with evidence links, confidence, denominators, positive evidence, and deliberate exercises; not merely a list of questions. |
+| A14 | One problem has 100 failing randomized tests; others have small suites; some failures are agent errors. | Distinct-problem and eligible-opportunity counts prevent inflated weakness; overlapping tags and exclusions correct; macro/micro rates distinguished. |
+| A15 | Mixed correct and incorrect time/space claims, missing claims, hints and repeated problems. | Separate accuracy/justification metrics; missing/unassessable excluded with counts; first independent vs assisted/repeat separated. |
+| A16 | Empty or sparse history followed by an unfamiliar reassessment. | No unsupported profile or scores, provisional hypotheses only; plan with measurable criteria; updated profile grounded in independent new opportunities. |
+| A17 | Start a fresh agent session or copy repository to another directory. | Agent reconstructs history/profile from files, no reliance on chat memory or absolute paths. Git ignore protects temp files/secrets; no remote upload. |
+| A18 | Optional dashboard reads empty and populated derived data. | Read-only local chart rendering, correct denominators and filters, no fake learner data, no backend or source mutations. |
+
+## P0 definition of done
+
+- [ ] Canonical skill can be invoked by configured coding agent; fallback documented.
+- [ ] DSA and LLD workflows demonstrated with actual executions when applicable.
+- [ ] Evidence captures original logic and complexity claims, exact code, reference, all categorized tests and results, complexity judgments and attribution.
+- [ ] Code execution is bounded; missing permissions or unavailable validation are explicit.
+- [ ] Holistic review and focus plan trace each key claim to historical evidence and include measurable independent reassessment.
+- [ ] No fabricated scores or results; no default solution leakage; no silent fixes.
+- [ ] Portability verified; no database, custom backend, cloud requirement beyond chosen agent, or mandatory dashboard.
+- [ ] All A01–A17 checks run or explicitly blocked; unresolved mandatory checks prevent declaring P0 complete.

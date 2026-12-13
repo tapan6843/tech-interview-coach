@@ -1,0 +1,20 @@
+# Local execution artifacts
+/workspace/
+*.class
+*.jar
+*.log
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+/dist/
+/dashboard/dist/
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# IDE
+.idea/
+.vscode/
