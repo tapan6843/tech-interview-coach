@@ -47,11 +47,27 @@ Codex should implement one small task at a time, validate, record the check and 
 - [x] T32 Document usage and portability in README. Done: invoker setup, commands, practice/review examples and Git/privacy guidance.
 - [x] T33 Run full P0 acceptance suite. Done: actual execution and results recorded, blockers disclosed; user can resume with a new session and files alone.
 
-## P1 — Optional local dashboard (deferred)
+## P1 — Optional local dashboard
 
 - [x] T34 Define read-only view against progress.json and focus plan.
 - [x] T35 Generate minimal self-contained HTML report with metrics, trends, DSA/LLD filters and skill gaps; no backend or CDN.
 - [x] T36 Validate empty, sparse, assisted and mixed-round datasets; reconcile counts to source history and ensure no source mutations.
+
+## P2 — Faster practice with bounded coaching
+
+- [x] T37 Update practice requirements, coaching rules and acceptance criteria.
+- [x] T38 Create an internal DSA pattern guide.
+- [x] T39 Support six-field intake and record omissions.
+- [x] T40 Assess pattern recognition and applicability.
+- [x] T41 Define progressive hints and eligibility.
+- [x] T42 Enforce three hints per question across chats.
+- [x] T43 Capture outstanding opportunities and later resolutions.
+- [x] T44 Standardize concise verified responses.
+- [x] T45 Validate extended evidence with legacy compatibility.
+- [x] T46 Verify safe reuse of unchanged execution artifacts.
+- [x] T47 Aggregate gaps and hint outcomes for requested reviews.
+- [x] T48 Extend the offline dashboard and synthetic demo.
+- [x] T49 Verify regression, safety, performance and history integrity.
 
 ## Completion log
 
@@ -226,3 +242,55 @@ Built dashboard/render.py and dashboard/template.html, backed by exact period/ro
 ### T36 — 2026-12-12
 
 A18 passed. `python3 verification/dashboard/check.py` generated a sparse report and a mixed DSA/LLD demo with 30 assessed attempts on 24 distinct problems and six assisted revisions. Verified source hashes before/after generation and reconciled cohort totals, 15/24 first independent correctness and empty filter results. Rendered the empty personal profile separately. Headless Chrome rendered the local preview and verified the December LLD 2/2 cohort and the empty assisted subset. P0 checks and `git diff --check` passed.
+
+### T37 — 2026-12-14
+
+Updated the PRD, file contracts, workflow and acceptance scenarios for the P2 override. Checked the new task sequence and ran `git diff --check`.
+
+### T38 — 2026-12-14
+
+Added `references/dsa-patterns.md`. Python verified 37 distinct technique families, five columns and three graduated prompts per row.
+
+### T39 — 2026-12-14
+
+Updated the skill, submission and LLD instructions and README. Checked the six fields and the ambiguous-index example against A19. The skill-creator `quick_validate.py skills/interview-coach` check passed.
+
+### T40 — 2026-12-14
+
+Linked the guide and added distinct recognition and applicability judgments to `assessment-rules.md`. Reviewed composite indexing and two valid missing-integer strategies. Skill validation passed.
+
+### T41 — 2026-12-14
+
+Added `references/hints.md` and removed the superseded opt-in hint flow. Checked H1–H3, assistance exceptions and reassessment routing. Skill validation passed.
+
+### T42 — 2026-12-14
+
+Added `scripts/hints.py`. Read-only inspection of the legacy RandomizedSet ledger showed one used slot despite two references. A synthetic Python subprocess check raced four H1 requests, then accepted H2 and H3 once and rejected another H3.
+
+### T43 — 2026-12-14
+
+Added immutable H3 opportunity snapshot and documented resolution evidence in `references/hints.md`. Repeated the concurrent request check and verified the third event includes the initial gap detail.
+
+### T44 — 2026-12-14
+
+Updated the canonical response sequence and README for one verified result, labeled hints and the terminal summary. Skill validation passed.
+
+### T45 — 2026-12-14
+
+Extended the v1 contract, template, intake and `history_records.py`. `python3 verification/check_p0.py` passed and `python3 skills/interview-coach/scripts/history_records.py .` recognized all four existing attempts without exclusions.
+
+### T46 — 2026-12-14
+
+Added `reuse_results.py` and revision instructions. In a temporary max-index fixture, `reuse(root, a, b)` reproduced the prior outcomes with provenance, then rejected a changed source. Existing execution controls remain mandatory for new runs.
+
+### T47 — 2026-12-14
+
+Added `coaching_metrics.py`, connected it to `progress.py` and extended review guidance. `python3 verification/check_p0.py` passed. Running progress on the existing history correctly retained four assessed attempts with zero new-format records.
+
+### T48 — 2026-12-14
+
+Extended the offline template and synthetic dashboard checks. `python3 verification/dashboard/check.py` passed for 30 attempts across 24 questions, including two successes at each hint level. Inspected the full demo with headless Chrome at 1280×2100.
+
+### T49 — 2026-12-14
+
+Added `verification/check_p2.py` and annotated the historical A01 intake rule. Ran `python3 verification/check_p0.py`, `python3 verification/dashboard/check.py`, `python3 verification/check_p2.py -v` (10 passed), skill validation, local link validation and `git diff --check`. The headless Chrome 410×920 filter check passed, including empty LLD/assisted and December DSA/assisted. A fresh Codex sandbox run using the max-index transcript and /Users denied passed the permission, deadline and output probes. The timed `javac` and four `java` invocations took 0.286 s and reproduced 1, 0, 0, 0. Verified analysis-only reuse took 1.65 ms on a sample run. The SHA-256 inventory of history matched before and after. Full agent latency targets of 60 s initial and 30 s revision require live coaching measurements. Synthetic checks verify records and helper behavior; natural-language judgment remains agent-driven.

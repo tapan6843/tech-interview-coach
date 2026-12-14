@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-first-missing-positive-001",
+  "user_assessment": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "justification": "1. Start i from 1 till i <= nums.length. If set does not contain i return i, else after loop return nums.length+1. 2. TC O(n) as we loop twice and set lookup is O(1) on average. SC O(n) as set can store n elements."
+  },
+  "analysis_context": {
+    "n": "nums.length",
+    "time_case": "Average hash operations, amortized resizing",
+    "space_convention": "Auxiliary including set, output separate"
+  },
+  "agent_assessment": {
+    "time_expected": "Theta(n)",
+    "time_worst": "O(n log n) conservative Java 21 tree-bin bound for Integer keys, including amortized resizing.",
+    "time_best": "Theta(n)",
+    "auxiliary_space": "Theta(n) worst case",
+    "recursion_stack": "O(1)",
+    "output_space": "O(1)",
+    "derivation": "The first pass reads all n entries and inserts at most n. At most n membership tests follow. Average constant hash operations give linear expected time. All values 1 through n require n distinct entries."
+  },
+  "reference_assessment": {
+    "time_worst": "Theta(n)",
+    "auxiliary_space": "O(1)",
+    "assumptions": "Input modification allowed"
+  },
+  "judgment": {
+    "time_accuracy": "correct",
+    "time_justification": "correct",
+    "space_accuracy": "correct",
+    "space_justification": "correct",
+    "constraint_feasibility": "unknown",
+    "optimization_opportunity": "yes"
+  },
+  "skill_tags": [
+    "operation_counting",
+    "auxiliary_space"
+  ]
+}

@@ -18,5 +18,19 @@
   "self_correction": null,
   "confirmed_assumptions": [],
   "translation_status": "pending",
-  "supersedes": null
+  "supersedes": null,
+  "coaching": {
+    "mode": "practice",
+    "verdict": "inconclusive",
+    "clarification_rounds": 0,
+    "evaluation_ms": null,
+    "pattern": {
+      "wording": null,
+      "ids": [],
+      "recognition": "not_provided",
+      "applicability": "not_assessable"
+    },
+    "gaps": [],
+    "resolved_skills": []
+  }
 }

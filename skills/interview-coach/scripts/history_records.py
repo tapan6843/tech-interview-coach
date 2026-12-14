@@ -14,6 +14,61 @@ def load_object(path):
     return value
 
 
+def validate_coaching(meta, judgments, observations):
+    if "coaching" not in meta:
+        return []
+    coaching = meta["coaching"]
+    if coaching["mode"] not in ("practice", "reassessment"):
+        raise ValueError("invalid coaching mode")
+    if coaching["verdict"] not in ("success", "needs_work", "inconclusive"):
+        raise ValueError("invalid coaching verdict")
+    if type(coaching["clarification_rounds"]) is not int or coaching["clarification_rounds"] not in (0, 1):
+        raise ValueError("invalid clarification count")
+    elapsed = coaching.get("evaluation_ms")
+    if elapsed is not None and (type(elapsed) is not int or elapsed < 0):
+        raise ValueError("invalid evaluation duration")
+    pattern = coaching["pattern"]
+    if meta["round"] == "dsa":
+        allowed = {"correct", "incorrect", "partially_correct", "not_provided", "not_assessable", "ambiguous"}
+        if pattern["recognition"] not in allowed or pattern["applicability"] not in allowed:
+            raise ValueError("invalid pattern assessment")
+        if not isinstance(pattern["ids"], list) or any(not isinstance(i, str) for i in pattern["ids"]):
+            raise ValueError("invalid pattern identifiers")
+        if pattern["recognition"] in ("correct", "partially_correct") and not (
+                pattern["ids"] and pattern["wording"]):
+            raise ValueError("pattern credit needs explicit evidence")
+    elif pattern is not None:
+        raise ValueError("LLD design patterns are optional; use null for DSA assessment")
+    gaps = coaching["gaps"]
+    if not isinstance(gaps, list) or not isinstance(coaching["resolved_skills"], list):
+        raise ValueError("invalid opportunity list")
+    if any(not isinstance(g["skill_id"], str) or not g["skill_id"] or not g["detail"]
+           or not isinstance(g["evidence_refs"], list) or not g["evidence_refs"] for g in gaps):
+        raise ValueError("incomplete learning opportunity")
+    open_ids = {g["skill_id"] for g in gaps}
+    resolved = set(coaching["resolved_skills"])
+    strengths = {o["skill_id"] for o in observations if o["polarity"] == "strength" and o["evidence_refs"]}
+    if resolved & open_ids or not resolved.issubset(strengths):
+        raise ValueError("resolution needs positive evidence and a closed gap")
+    if coaching["verdict"] == "success":
+        if pattern and any(pattern[k] != "correct" for k in ("recognition", "applicability")):
+            raise ValueError("success requires supported DSA pattern judgments")
+        if any(j.get(k) in ("incorrect", "partially_correct", "not_provided")
+               for j in judgments for k in ("time_accuracy", "space_accuracy", "time_justification", "space_justification")):
+            raise ValueError("success contradicts complexity evidence")
+    if coaching["verdict"] != "inconclusive":
+        if bool(gaps) != (coaching["verdict"] == "needs_work"):
+            raise ValueError("verdict disagrees with outstanding gaps")
+        if pattern and pattern["recognition"] == "not_provided" and "pattern_recognition" not in open_ids:
+            raise ValueError("missing pattern gap")
+        keys = ("time_accuracy", "space_accuracy", "time_justification", "space_justification")
+        if meta["round"] == "dsa" and (not judgments or any(k not in judgments[0] for k in keys)):
+            raise ValueError("record all four DSA judgments including missing answers")
+        if any(j.get(k) == "not_provided" for j in judgments for k in keys) and "complexity_analysis" not in open_ids:
+            raise ValueError("missing complexity gap")
+    return gaps
+
+
 def discover(root):
     root = Path(root).resolve()
     records, excluded = [], []
@@ -57,16 +112,24 @@ def discover(root):
             if any(not isinstance(j, dict) for j in judgments):
                 raise ValueError("invalid complexity judgment")
             cases = parts["results"]["cases"]
+            if meta.get("coaching", {}).get("verdict") == "success":
+                design_only = meta["round"] == "lld" and parts["results"]["execution_status"] == "not_executed"
+                if not design_only and (parts["results"]["execution_status"] != "completed" or not cases
+                                        or any(c["status"] != "passed" for c in cases)):
+                    raise ValueError("success lacks verified behavior")
             ids = [c["test_id"] for c in cases]
             if len(set(ids)) != len(ids) or any(c["status"] not in ("passed", "failed", "error", "timeout", "skipped")
                                                 or not isinstance(c["tags"], list) for c in cases):
                 raise ValueError("invalid case record")
-            for o in parts["observations"]["observations"]:
+            observations = parts["observations"]["observations"]
+            gaps = validate_coaching(meta, judgments, observations)
+            for o in observations:
                 if not isinstance(o, dict) or not all(k in o for k in ("skill_id", "polarity", "attribution", "evidence_refs")):
                     raise ValueError("incomplete observation")
                 if not isinstance(o["evidence_refs"], list):
                     raise ValueError("invalid observation evidence references")
-                for ref in o["evidence_refs"]:
+            for item in observations + gaps:
+                for ref in item["evidence_refs"]:
                     name = ref.split("#", 1)[0]
                     file = (root / name).resolve()
                     if Path(name).is_absolute() or not file.is_relative_to(root) or not file.is_file():

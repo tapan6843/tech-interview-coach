@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from statistics import mean
 
 from history_records import discover
+from coaching_metrics import annotate, outcomes
 
 
 def rate(values):
@@ -67,7 +68,8 @@ def summarize(rows):
     weaknesses = defaultdict(set)
     for r in rows:
         key = problem(r)
-        for c in r["results"]["cases"]:
+        cases = [] if r["results"].get("execution_reused") else r["results"]["cases"]
+        for c in cases:
             for tag in sorted(set(c["tags"])):
                 tags[tag][key].append((c["status"], learner_case(r, c)))
         for o in r["observations"]["observations"]:
@@ -92,7 +94,8 @@ def summarize(rows):
         correct = correctness(row)
         known = states and all(s in ("meets", "does_not_meet") for s in states)
         feasible.append(correct and all(s == "meets" for s in states) if known and correct is not None else None)
-    return {"attempts": len(rows), "distinct_problems": len(set(map(problem, rows))),
+    return {"coaching": outcomes(rows, rate, judgments),
+            "attempts": len(rows), "distinct_problems": len(set(map(problem, rows))),
             "first_independent_correctness": rate([correctness(r) for r in first.values()]),
             "hint_dependency": rate([bool(r["submission_meta"].get("hints")) or r["submission_meta"]["assistance"] in ("hint","solution_exposed") for r in rows]),
             "self_correction": rate([r["meta"].get("self_correction") for r in rows]),
@@ -102,6 +105,7 @@ def summarize(rows):
 
 def build(root, as_of=None):
     rows, excluded = discover(root)
+    coaching_warnings = annotate(root, rows)
     groups = defaultdict(list)
     for row in rows:
         m = row["submission_meta"]
@@ -118,7 +122,8 @@ def build(root, as_of=None):
             for round_name in ("all", meta["round"]):
                 for mode in ("all", assistance):
                     buckets[(period, round_name, mode)].append(row)
-    return {"dashboard_views": [{"period": key[0], "round": key[1], "mode": key[2],
+    return {"coaching_unavailable": coaching_warnings,
+            "dashboard_views": [{"period": key[0], "round": key[1], "mode": key[2],
                                   "metrics": summarize(group)} for key, group in sorted(buckets.items())],
             "schema_version": 1, "generated_at": as_of or datetime.now(timezone.utc).isoformat(),
             "period": "all saved evidence", "assessed_attempts": len(rows), "excluded_attempts": len(excluded),

@@ -8,11 +8,25 @@ Open a chat in this project and select `interview-coach` in the skill picker. In
 
 Project instructions in `AGENTS.md` also route practice, review, focus and reassessment to `skills/interview-coach/SKILL.md`. In another coding agent, explicitly ask it to read that file and follow the requested mode. Python 3.9+ supports the local evidence helpers. Use a JDK supporting the submitted source and a verified sandbox for execution. The bundled fixtures use Java 21.
 
-- **Practice DSA.** “Practice this problem. [Statement and constraints.] My algorithm is … I think the time is … because … and auxiliary space is … because …”
+Send a single message in free text or use this template.
+
+```text
+Type: DSA or LLD
+Question: statement and constraints
+Pattern: techniques identified (optional for LLD)
+Approach: steps or design
+TC: time and reasoning
+SC: space and reasoning
+```
+
+A technique or rationale stated in your approach counts. The coach records missing answers for the next review and asks at most one clarification for ambiguity that would change the evaluation.
+
 - **Practice LLD.** Provide requirements, object responsibilities, operations, workload and tradeoffs. Include costs and rationale for the important operations. A design-only submission can receive a qualitative review.
 - **Review.** “Review my saved attempts across distinct problems. Show the evidence for recurring strengths and weaknesses.”
 - **Focus.** “Use my review to plan three 30-minute practice sessions.”
 - **Reassess.** “Give me an unfamiliar problem to reassess my current focus.” Exposure and assistance are recorded.
+
+Expect one verified result with pattern, approach, test counts, time, space and save status. A gap can trigger one automatic hint. Requested and automatic hints share a three-hint budget per question across chats. At hint three the coach saves open gaps for review. Voluntary revisions still receive evaluation. Independent reassessments are hint-free.
 
 ## Evidence and execution
 
@@ -35,6 +49,8 @@ Run the fixture checks from the repository root. The DSA and LLD checks reconcil
 
 ```sh
 python3 verification/check_p0.py
+python3 verification/dashboard/check.py
+python3 verification/check_p2.py
 ```
 
 See [the implementation plan](documents/05-implementation-plan.md) for task status, executed checks and limitations. For the local offline dashboard and synthetic demo, see [dashboard usage](dashboard/README.md).

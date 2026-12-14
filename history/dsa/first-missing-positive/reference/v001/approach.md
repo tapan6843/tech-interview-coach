@@ -1,0 +1,3 @@
+# Independent derivation from the supplied specification
+
+Among 1 through n+1 at least one value is absent. Place each in-range v at position v-1 unless it is already represented there. Each swap permanently fills a new correct position. No correctly placed value moves again. Each processed position ends either irrelevant, correct, or a duplicate of a correctly placed value, so the first mismatch identifies the answer. At most n swaps imply linear time and constant extra space when mutation is allowed. A separate set or sorted copy also works when preserving input. Validation uses an independent sorted scan.
