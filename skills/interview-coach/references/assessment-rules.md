@@ -1,5 +1,11 @@
 # Assessment rules
 
+## DSA patterns
+
+Record the learner’s exact technique wording and normalized IDs from the [internal guide](dsa-patterns.md). Map aliases such as HashMap and hash set to hash_lookup, depth-first search to dfs, and random positional access plus keyed updates to index_map. Allow additional documented IDs for alternatives. Judge recognition and applicability separately, using correct, partially_correct, incorrect, not_provided or not_assessable. Use not_applicable for LLD. Name recognition needs explicit evidence anywhere in the answer. An unnamed but demonstrably sound method can earn correct applicability with not_provided recognition. An unexplained label alone gives insufficient evidence for applicability.
+
+Check the required operations, input guarantees, output equivalence and complexity constraints before judging. A set-based search for a missing integer is valid when linear extra storage is allowed. In-place placement is also valid. A hash map alone supports membership but lacks positional sampling. A map with a dense list can be appropriate even if a specific removal implementation shifts indices. Attribute that defect to the implementation. Separate recognition of a valid method from opportunities to optimize it.
+
 ## Complexity and feasibility
 
 Analyze the frozen algorithm. Define input dimensions, default to worst-case time, include peak recursion depth in auxiliary space, and record output space separately. State the workload for LLD operations. Account for allocations, library calls and aggregate loop work. Identify assumptions for expected or amortized costs. Distinguish loose valid upper bounds from tight answers and accept equivalent notation. Judge each time and space claim and each justification separately using the [file contracts](../../../documents/03-data-contracts.md). A quadratic algorithm may earn correct complexity judgments even when it misses a performance requirement. Missing, ambiguous, nonterminating or inapplicable dimensions need explicit status and reason. Measurements supplement the derivation.

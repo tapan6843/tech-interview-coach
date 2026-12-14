@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-first-missing-positive-001",
+  "observations": [
+    {
+      "observation_id": "dsa-first-missing-positive-001-boundary_reasoning",
+      "skill_id": "boundary_reasoning",
+      "polarity": "strength",
+      "symptom": "Restricts membership to 1 through n and returns n+1 if all are present. T10 and T116 exercise this fallback.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/first-missing-positive/attempts/001/reasoning.md",
+        "history/dsa/first-missing-positive/attempts/001/results.json#T116"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": true,
+      "notes": "Neutral clarification, prior exposure unknown."
+    },
+    {
+      "observation_id": "dsa-first-missing-positive-001-pointer_index_reasoning",
+      "skill_id": "pointer_index_reasoning",
+      "polarity": "strength",
+      "symptom": "Clarified return i before evaluation. T004 returns 1 and T005 returns 2.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/first-missing-positive/attempts/001/reasoning.md",
+        "history/dsa/first-missing-positive/attempts/001/Solution.java"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": true,
+      "notes": "Neutral clarification, prior exposure unknown."
+    },
+    {
+      "observation_id": "dsa-first-missing-positive-001-operation_counting",
+      "skill_id": "operation_counting",
+      "polarity": "strength",
+      "symptom": "Identifies sequential scans and average constant hash lookup.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/first-missing-positive/attempts/001/reasoning.md",
+        "history/dsa/first-missing-positive/attempts/001/complexity.json"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "none",
+      "independent": true,
+      "notes": "Neutral clarification, prior exposure unknown."
+    },
+    {
+      "observation_id": "dsa-first-missing-positive-001-auxiliary_space",
+      "skill_id": "auxiliary_space",
+      "polarity": "strength",
+      "symptom": "Counts up to n distinct entries.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/first-missing-positive/attempts/001/reasoning.md",
+        "history/dsa/first-missing-positive/attempts/001/complexity.json"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "none",
+      "independent": true,
+      "notes": "Neutral clarification, prior exposure unknown."
+    }
+  ]
+}

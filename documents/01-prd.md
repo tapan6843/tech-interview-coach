@@ -1,6 +1,6 @@
 # 01 — Product requirements (locked P0)
 
-Status: approved scope from the design discussion; implementation pending. Proposed numeric review thresholds and file details are defaults, not evidence about the user's abilities.
+Status: approved scope from the design discussion; practice policy updated in P2. Proposed numeric review thresholds and file details are defaults, not evidence about the user's abilities.
 
 ## Objective
 
@@ -10,9 +10,9 @@ North-star measure: independent success on unfamiliar problems without repeating
 
 ## User experience
 
-The user supplies a problem statement (or a sufficiently precise reference), plain-English logic or pseudocode, their own time and space complexity, and justification. For LLD the user additionally supplies requirements, object model, responsibilities, behaviors, tradeoffs, and complexity of relevant operations; irrelevant metrics may be explicitly marked not applicable with a reason. The agent asks neutral questions for missing essential details, then translates the user's logic into Java, runs independent tests, evaluates it and writes evidence. No user coding is required for this workflow.
+The user supplies a problem statement (or a sufficiently precise reference), plain-English logic or pseudocode, their own time and space complexity, and justification. For LLD the user additionally supplies requirements, object model, responsibilities, behaviors, tradeoffs, and complexity of relevant operations; irrelevant metrics may be explicitly marked not applicable with a reason. The agent asks at most one consolidated neutral clarification when a material ambiguity prevents faithful evaluation, then translates the user's logic into Java, runs independent tests, evaluates it and writes evidence. No user coding is required for this workflow.
 
-The agent responds briefly per attempt: correctness/testing status, whether the user's time and space analysis is accurate, efficiency/constraint status, and evidence-save status. No detailed solution or hint unless requested. On review, it synthesizes recurring patterns, supporting evidence, strengths, priorities and a practical improvement plan. The user can request practice, review, focus, or reassessment conversationally.
+The agent responds briefly per attempt: correctness/testing status, whether the user's time and space analysis is accurate, efficiency/constraint status, and evidence-save status. In practice, provide one directional hint for an unresolved learner gap, subject to a lifetime maximum of three hints per question. Give full solutions only on explicit request. Keep reassessments hint-free. On review, it synthesizes recurring patterns, supporting evidence, strengths, priorities and a practical improvement plan. The user can request practice, review, focus, or reassessment conversationally.
 
 ## P0 requirements
 
@@ -20,7 +20,7 @@ The agent responds briefly per attempt: correctness/testing status, whether the 
 |---|---|
 | R01 | Local Git-ready workspace is the source of truth. Plain files; portable across machines and agents. |
 | R02 | Agent invoker (Codex initially) uses filesystem and terminal capabilities; Java default. No bespoke execution engine required. |
-| R03 | Preserve user's original logic and complexity claims before any evaluative feedback or solution exposure. Ask for missing DSA time/space claims and justification before scoring. |
+| R03 | Preserve user's original logic and complexity claims before any evaluative feedback or solution exposure. Evaluate available evidence and record omitted DSA pattern, claims and rationales as learning gaps for the next requested review. |
 | R04 | Faithfully translate logic to code. No silent fixes or optimizations. Clarify material ambiguities. |
 | R05 | Create independent, constraint-valid, tagged tests and validated reference implementation/design; execute actual code with bounded, isolated tooling. |
 | R06 | Persist exact source, harness, tests, expected/actual outputs, passing/failing/skipped results, provenance and reference reasoning. Preserve revisions. |

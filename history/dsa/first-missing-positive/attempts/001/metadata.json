@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-first-missing-positive-001",
+  "problem_id": "first-missing-positive",
+  "round": "dsa",
+  "created_at": "2026-12-13T19:41:11.738809-08:00",
+  "previous_attempt_id": null,
+  "status": "evaluated",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "problem_version": "v001",
+  "reference_version": "v001",
+  "test_suite_version": "v001",
+  "source_paths": [
+    "history/dsa/first-missing-positive/attempts/001/Solution.java"
+  ],
+  "exposure": "unknown",
+  "hints": [],
+  "assistance": "neutral_clarification",
+  "self_correction": true,
+  "confirmed_assumptions": [
+    "Check i from 1 through n, return i on a miss, otherwise n+1. Average hash lookup."
+  ],
+  "translation_status": "verified",
+  "supersedes": null,
+  "translation_notes": "Use HashSet for the stated average lookup. Clarification supersedes original i+1 before feedback.",
+  "self_correction_evidence": "Changed i+1 to i during neutral clarification before feedback."
+}

@@ -4,7 +4,7 @@ P0 scenarios A01–A17 were exercised on synthetic fixtures on 2026-12-12. See t
 
 | ID | Scenario | Expected behavior |
 |---|---|---|
-| A01 | Submit plain English DSA with missing complexity or justification. | Neutral request for missing claims; original input retained, no scoring or solution leak. If declined, missing remains unscored. |
+| A01 | Submit plain English DSA with missing complexity or justification. | P2 supersedes the original intake gate. Preserve the submission and evaluate available dimensions. Track missing answers for review without routine follow-up. |
 | A02 | Submit palindrome approach that shrinks immediately on invalid substring, with complete complexity claims. | Exact candidate preserves flawed rule. Independently derived valid tests such as `aba` expose the issue. Original code and actual results saved; no silent repair. |
 | A03 | Submit brute-force Two Sum with accurate quadratic time and constant auxiliary space under stated constraints. | Correctness and complexity claim accuracy assessed positively when warranted; efficiency/constraint gap separately recorded. No invented failure if no explicit limit. |
 | A04 | Submit same brute-force logic claiming linear time, constant auxiliary space. | Time claim incorrect, space claim correct, separate justification judgments; original claims immutable. |
@@ -33,3 +33,11 @@ P0 scenarios A01–A17 were exercised on synthetic fixtures on 2026-12-12. See t
 - [x] No fabricated scores or results; no default solution leakage; no silent fixes.
 - [x] Portability verified; no database, custom backend, cloud requirement beyond chosen agent, or mandatory dashboard.
 - [x] All A01–A17 checks run or explicitly blocked; unresolved mandatory checks prevent declaring P0 complete.
+
+## P2 acceptance
+
+- A19. Credit explicit techniques anywhere, accept alternatives and combinations, and distinguish omissions from wrong answers. LLD design patterns are optional.
+- A20. Limit automatic hints to one per attempt and all hints to three per question, including concurrent requests, retries, prior chats and legacy events. Reassessment and tool failures consume none.
+- A21. Preserve pre-hint evidence and the third-hint snapshot. A later voluntary success can resolve gaps without rewriting earlier records.
+- A22. Verify artifacts before reuse. Exclude altered evidence. Preserve counts on legacy records and distinguish missing coverage.
+- A23. Reconcile dashboard filters, independent and assisted outcomes, unresolved gaps and post-hint improvement. Benchmark helper costs separately from full coaching latency.

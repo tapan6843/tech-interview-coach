@@ -30,7 +30,7 @@ def check():
         for month, passes in enumerate((1, 2, 2, 3, 3, 4), start=7):
             for i in range(4):
                 name = f"example-{month}-{i}"
-                passed = i < passes
+                passed = i >= 4 - passes
                 ref = seed(root, name, "Synthetic reasoning for dashboard verification.",
                            [("passed" if passed else "failed", "user_logic")],
                            correct_time=(month+i)%4 != 0)
@@ -56,12 +56,57 @@ def check():
                         obj["judgment"]["space_accuracy"] = "incorrect"
                         obj["judgment"]["space_justification"] = "incorrect"
                     path.write_text(json.dumps(obj))
+                meta_path = attempt / "metadata.json"
+                meta = json.loads(meta_path.read_text())
+                pattern = None
+                if not is_lld:
+                    pattern = dict(wording="Hash set", ids=["hash_lookup"], recognition="correct",
+                                   applicability="correct" if passed else "partially_correct")
+                if i == 2 and month == 7:
+                    pattern.update(wording=None, ids=[], recognition="not_provided")
+                gaps = []
+                def gap(skill):
+                    gaps.append(dict(skill_id=skill, detail="Synthetic practice gap",
+                                     evidence_refs=[str((attempt / "reasoning.md").relative_to(root))]))
+                if not passed:
+                    gap("state_transition" if is_lld else "boundary_reasoning")
+                if pattern and not pattern["wording"]:
+                    gap("pattern_recognition")
+                if i == 2 or (month+i)%4 == 0:
+                    gap("complexity_analysis")
+                meta["coaching"] = dict(mode="practice", verdict="needs_work" if gaps else "success",
+                                        clarification_rounds=0, pattern=pattern, gaps=gaps, resolved_skills=[])
+                if month >= 10 and i == 1:
+                    meta["coaching"]["mode"] = "reassessment"
+                meta_path.write_text(json.dumps(meta))
                 if i == 0:
                     seed(root, name, "Synthetic assisted revision.", [("passed","user_logic")], revision=True, assisted=True)
                     path = root / "history/dsa" / name / "attempts/002/metadata.json"
                     meta = json.loads(path.read_text())
                     meta["created_at"] = f"2026-{month:02}-11T12:00:00-08:00"
+                    events = []
+                    for level in range(1, 2 + (month - 7) % 3):
+                        event = dict(schema_version=1, event_id=f"{name}-h{level}", type="hint",
+                                     attempt_id=name+"-001", timestamp=f"2026-{month:02}-10T13:0{level}:00-08:00",
+                                     level=level, target_skill=gaps[0]["skill_id"], content=f"Synthetic hint {level}")
+                        if level == 3:
+                            event["learning_opportunities"] = gaps
+                        events.append(event)
+                    meta["hints"] = events
+                    meta["coaching"] = dict(mode="practice", verdict="success", clarification_rounds=0,
+                        pattern=dict(wording="Hash set", ids=["hash_lookup"], recognition="correct", applicability="correct"),
+                        gaps=[], resolved_skills=[g["skill_id"] for g in gaps])
                     path.write_text(json.dumps(meta))
+                    complexity = path.with_name("complexity.json")
+                    record = json.loads(complexity.read_text())
+                    record["judgment"]["space_justification"] = "correct"
+                    complexity.write_text(json.dumps(record))
+                    obs = path.with_name("observations.json")
+                    record = json.loads(obs.read_text())
+                    for g in gaps:
+                        record["observations"].append(dict(skill_id=g["skill_id"], polarity="strength",
+                            attribution="user_logic", evidence_refs=[str(path.with_name("reasoning.md").relative_to(root))]))
+                    obs.write_text(json.dumps(record))
                 if month==7 and i==0:
                     sparse=snapshot()
                     assert sparse["overall"]["distinct_problems"]==1
@@ -76,6 +121,14 @@ def check():
         assert views["all","dsa","assisted"]["attempts"]==6
         assert views["2026-12","lld","independent"]["first_independent_correctness"]["denominator"]==2
         assert ("all","lld","assisted") not in views
+        coaching = data["overall"]["coaching"]
+        assert coaching["covered_attempts"] == 30
+        assert coaching["solved_by_hints"][1:] == [2, 2, 2]
+        assert coaching["limit_reached"] == 2
+        assert coaching["unseen_reassessment"]["denominator"] == 3
+        assert coaching["improved_after_hint"]["numerator"] == 6
+        assert coaching["omissions"]["pattern"]["numerator"] == 1
+        assert views["all","lld","all"]["coaching"]["recognition"]["rate"] is None
         before=hashes(root)
         dest=render(profile, demo=True)
         assert hashes(root)==before
