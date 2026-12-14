@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-randomized-set-003",
+  "problem_id": "randomized-set",
+  "round": "dsa",
+  "created_at": "2026-12-13T19:14:19.280338-08:00",
+  "previous_attempt_id": "dsa-randomized-set-002",
+  "status": "evaluated",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "problem_version": "v001",
+  "reference_version": "v001",
+  "test_suite_version": "v002",
+  "source_paths": [
+    "history/dsa/randomized-set/attempts/003/Solution.java"
+  ],
+  "exposure": "seen",
+  "hints": [
+    {
+      "schema_version": 1,
+      "attempt_id": "dsa-randomized-set-002",
+      "timestamp": "2026-12-13T19:11:35.866935-08:00",
+      "type": "hint",
+      "level": 1,
+      "solution_exposed": false,
+      "content": "Does RandomizedSet need to preserve the order of its elements? Which position in an ArrayList can you remove without shifting any other elements?"
+    }
+  ],
+  "assistance": "hint",
+  "self_correction": false,
+  "confirmed_assumptions": [
+    "Order does not matter. Replace, update index, remove tail, delete original key."
+  ],
+  "translation_status": "verified",
+  "supersedes": null,
+  "self_correction_evidence": "Revision prompted by a level 1 hint."
+}
