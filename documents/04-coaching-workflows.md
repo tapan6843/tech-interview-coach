@@ -6,7 +6,13 @@ Accept a conversational problem and reasoning submission. Bundle essential ambig
 
 Return a single concise verified result. In ordinary practice provide at most one automatic hint for the highest-priority remaining gap. Count requested and automatic hints together across all attempts and chats for the same question. Save the outstanding opportunities with hint three and stop prompting. Evaluate voluntary later attempts without further hints. Preserve each submission's pre-feedback independence and record subsequent exposure. The canonical skill defines the evidence and response procedure.
 
+## Revision
+
+On explicit selection, accept the same DSA or LLD input and grade the approach as submitted. Preserve each attempt and prior assistance. Return the verdict and [evaluation table](../skills/interview-coach/references/revision.md) in chat after every attempt. Stop at the evidence status without hints, a retry prompt or a new question. Accept the learner's next submission directly, keeping Revision active and the hint budget unchanged. A new chat defaults to Practice.
+
 ## Review
+
+Report the combined success rate and the Practice and Revision breakdown with counts. Count learner submissions for grading and distinct eligible problems for skill recurrence. Keep Revision outside the independent baseline and reassessment evidence.
 
 Read relevant historical records and previous reviews. Group observations across distinct problems, check contradictions against code/results, and identify root causes rather than tags or symptoms. Report strengths and limitations as well as gaps. Use the first eligible independent attempt per distinct problem for independent baseline; track later revisions separately. Avoid counting a translation retry as a new learning opportunity. Include counts and denominators for each conclusion. Compare similar difficulty, skill exposure, round, test suite and assistance; if not comparable, say so. Do not infer a habit from a single failure or unobserved behavior.
 

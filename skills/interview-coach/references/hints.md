@@ -1,5 +1,7 @@
 # Progressive practice hints
 
+For Revision and Reassessment, read the ledger only. Preserve prior assistance without displaying old hints or issuing new ones. Switching modes never resets the budget. The following instructions apply to Practice only.
+
 After freezing, testing, checking attribution and saving the attempt, choose the most consequential unresolved learner gap. Prioritize an invalid pattern or missing capability, then a correctness defect, then a cost error, then missing reasoning or identification. Record all gaps even when only one is discussed. If a solution meets requirements, treat optional optimizations as review material. Give no automatic hint after success, an inconclusive or blocked run, a translation repair or a test or infrastructure failure. Keep reassessments hint-free, including explicit hint requests during independent evaluation.
 
 - H1 points to an overlooked operation or property.

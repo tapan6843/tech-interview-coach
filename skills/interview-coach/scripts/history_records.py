@@ -18,7 +18,7 @@ def validate_coaching(meta, judgments, observations):
     if "coaching" not in meta:
         return []
     coaching = meta["coaching"]
-    if coaching["mode"] not in ("practice", "reassessment"):
+    if coaching["mode"] not in ("practice", "revision", "reassessment"):
         raise ValueError("invalid coaching mode")
     if coaching["verdict"] not in ("success", "needs_work", "inconclusive"):
         raise ValueError("invalid coaching verdict")

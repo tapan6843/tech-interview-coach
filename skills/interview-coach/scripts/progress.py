@@ -7,17 +7,13 @@ from datetime import datetime, timezone
 from statistics import mean
 
 from history_records import discover
-from coaching_metrics import annotate, outcomes
+from coaching_metrics import annotate, independent_first, outcomes, unassisted
 
 
 def rate(values):
     known = [v for v in values if v is not None]
     return {"numerator": sum(known), "denominator": len(known),
             "rate": mean(known) if known else None, "excluded": len(values) - len(known)}
-
-
-def independent(meta):
-    return meta["assistance"] in ("none", "neutral_clarification") and not meta.get("hints")
 
 
 def problem(row):
@@ -54,8 +50,7 @@ def judgments(row):
 def summarize(rows):
     first = {}
     for row in rows:
-        m = row["submission_meta"]
-        if independent(m) and m["exposure"] == "unseen" and not m.get("previous_attempt_id"):
+        if independent_first(row):
             first.setdefault(problem(row), row)
     dimensions = list(j for r in rows for j in judgments(r))
     accuracy = {}
@@ -110,14 +105,14 @@ def build(root, as_of=None):
     for row in rows:
         m = row["submission_meta"]
         stage = "revision" if m.get("previous_attempt_id") else "initial"
-        key = (m["round"], m["exposure"], "independent" if independent(m) else "assisted", stage)
+        key = (m["round"], m["exposure"], "independent" if unassisted(m) else "assisted", stage)
         groups[key].append(row)
     # Distinct problems and macro rates cannot be recovered by adding subgroup totals.
     buckets = defaultdict(list)
     for row in rows:
         meta = row["submission_meta"]
         month = datetime.fromisoformat(meta["created_at"]).strftime("%Y-%m")
-        assistance = "independent" if independent(meta) else "assisted"
+        assistance = "independent" if unassisted(meta) else "assisted"
         for period in ("all", month):
             for round_name in ("all", meta["round"]):
                 for mode in ("all", assistance):

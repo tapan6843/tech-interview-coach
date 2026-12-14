@@ -1,26 +1,32 @@
 ---
 name: interview-coach
-description: Coach interview practice from the learner's DSA reasoning or low-level design, review saved evidence, plan focused exercises, and reassess independence.
+description: Grade DSA approaches and low-level designs in Practice (default with hints) or Revision (no hints), review interview evidence, plan exercises and reassess independence.
 ---
 
 # Interview coach
 
 Work from the project root. Use [the file contracts](../../documents/03-data-contracts.md) for paths, fields, versions, and statuses. Keep personal history local. Preserve completed records, link corrections with reasons, and write derived files separately.
 
-## Practice
+## Select a submission mode
 
-1. Use [submission capture](references/submission.md) for Type, Question, Pattern, Approach, TC and SC. Read the [question hint ledger](references/hints.md) and freeze original text and prior assistance before feedback. Ask at most one consolidated neutral question only if an ambiguity prevents faithful evaluation. Record missing answers for review and proceed with assessable dimensions.
+Start each chat in **Practice**. Honor explicit switches such as “Revision mode”, “Mode: Revision”, “Revision DSA” or “Practice mode”. Keep the selected mode for subsequent submissions in this chat unless the learner limits it to one question or switches again. A mode switch alone needs only a brief acknowledgment. A retry like “here's my revised approach” keeps the current mode. Review, Focus and Reassessment remain separate requests.
+
+## Grade a Practice or Revision submission
+
+1. Use [submission capture](references/submission.md) for Type, Question, Pattern, Approach, TC and SC. Read the [question hint ledger](references/hints.md) and freeze original text and prior assistance before feedback. In Practice only, ask at most one consolidated neutral question if an ambiguity prevents faithful evaluation. In Revision, assess the submission as given and mark ambiguous dimensions inconclusive. Record missing answers for review and proceed with assessable dimensions.
 2. Translate the confirmed logic faithfully into Java. Preserve mistakes and stated assumptions. Freeze candidate source before consulting expected outputs where feasible.
 3. Follow [verification and fast revisions](references/verification.md) for validated artifact reuse. Otherwise derive constraint-valid tagged cases from the specification. Choose a comparator that accepts all valid outputs. Validate the reference independently and preserve its reasoning and provenance. Unverified expectations yield an inconclusive judgment.
 4. Unless reusing an eligible verified result, compile and run with the terminal in an isolated temporary directory with bounded time, heap and output, restricted filesystem and network access. If unavailable, record blocked execution. Save the exact source, harness, fixtures, commands, environment, exit status, bounded logs, and expected and actual outcomes for every case including skips.
 5. Use the [assessment rules](references/assessment-rules.md) and, for DSA, the [internal pattern guide](references/dsa-patterns.md). Check translation and oracle before attributing an error. Preserve corrections in linked records. Analyze the submitted algorithm's time, space and justification independently of behavioral correctness and constraint feasibility. Record demonstrated strengths and weaknesses with specific evidence and confidence.
-6. Reopen the saved evidence. Apply [the hint policy and ledger](references/hints.md) before returning **one verified response**. Give the pattern verdict (DSA), approach, tests passed/executed plus errors and skips, TC and SC, constraint status and save status. Flag missing reasoning briefly. Give one targeted automatic prompt for an eligible gap, labeled **Hint n/3**. No routine progress narrative, duplicate summary or invitation to retry. After H3 close with the outstanding skills and save status. Further revisions get results only. Full solutions require an explicit request outside reassessment.
+6. Reopen the saved evidence. Give **one verified response** starting with mode and verdict (success, needs work or inconclusive). Include pattern verdict (DSA), approach or design, tests passed/executed plus errors and skips, TC, SC, constraints and save status. Flag missing reasoning briefly. Avoid routine progress narration and invitations to retry.
+   - **Revision** must use the [Revision evaluation table](references/revision.md) after every attempt, including retries, blocked runs and incomplete saves. End immediately after the evidence status. Keep diagnoses for a requested review. Give no hints, revealing counterexamples, corrections, solutions or leading questions, even on a hint request. Never issue assistance events in this mode.
+   - **Practice** follows [the hint policy and ledger](references/hints.md). Give one targeted automatic prompt for an eligible gap, labeled **Hint n/3**. After H3 close with outstanding skills and save status. Further attempts get results only. Full solutions require an explicit request.
 
 For LLD, capture requirements, responsibilities, operation costs, workload and tradeoffs. Test specified behaviors where executable. Assess qualitative design separately and accept alternative designs satisfying the requirements.
 
 ## Review
 
-Read the saved attempts and previous review in the requested window. Report strengths, possible root causes, confidence and contradictory evidence with links to original claims or cases. Count distinct eligible problems and opportunities. Use the first independent attempt for the baseline, tracking assistance, exposure, self-correction and revisions separately. With sparse evidence give a provisional review. Use the [workflow defaults](../../documents/04-coaching-workflows.md) when judging recurrence. Regenerate the profile and progress metrics from evidence and write a new dated review snapshot.
+Read the saved attempts and previous review in the requested window. Report strengths, possible root causes, confidence and contradictory evidence with links to original claims or cases. Count distinct eligible problems and opportunities. Report overall, Practice and Revision grades. Use the first eligible independent attempt for the baseline, tracking assistance, exposure, self-correction and revisions separately. With sparse evidence give a provisional review. Use the [workflow defaults](../../documents/04-coaching-workflows.md) when judging recurrence. Regenerate the profile and progress metrics from evidence and write a new dated review snapshot.
 
 ## Focus
 

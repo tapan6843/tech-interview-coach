@@ -78,6 +78,8 @@ def check():
                                         clarification_rounds=0, pattern=pattern, gaps=gaps, resolved_skills=[])
                 if month >= 10 and i == 1:
                     meta["coaching"]["mode"] = "reassessment"
+                elif (month, i) in ((7, 1), (8, 3)):
+                    meta["coaching"]["mode"] = "revision"
                 meta_path.write_text(json.dumps(meta))
                 if i == 0:
                     seed(root, name, "Synthetic assisted revision.", [("passed","user_logic")], revision=True, assisted=True)
@@ -93,7 +95,8 @@ def check():
                             event["learning_opportunities"] = gaps
                         events.append(event)
                     meta["hints"] = events
-                    meta["coaching"] = dict(mode="practice", verdict="success", clarification_rounds=0,
+                    meta["coaching"] = dict(mode="revision" if month >= 10 else "practice",
+                        verdict="success", clarification_rounds=0,
                         pattern=dict(wording="Hash set", ids=["hash_lookup"], recognition="correct", applicability="correct"),
                         gaps=[], resolved_skills=[g["skill_id"] for g in gaps])
                     path.write_text(json.dumps(meta))
@@ -117,12 +120,21 @@ def check():
         data=snapshot()
         views={(v["period"],v["round"],v["mode"]):v["metrics"] for v in data["dashboard_views"]}
         assert data["overall"]["distinct_problems"]==24 and data["overall"]["attempts"]==30
-        assert data["overall"]["first_independent_correctness"]["numerator"]==15
+        assert data["overall"]["first_independent_correctness"]["numerator"]==14
+        assert data["overall"]["first_independent_correctness"]["denominator"]==22
         assert views["all","dsa","assisted"]["attempts"]==6
         assert views["2026-12","lld","independent"]["first_independent_correctness"]["denominator"]==2
         assert ("all","lld","assisted") not in views
         coaching = data["overall"]["coaching"]
         assert coaching["covered_attempts"] == 30
+        grades = coaching["grades"]
+        for key, successes, total in (("overall", 11, 27), ("practice", 7, 22), ("revision", 4, 5)):
+            assert grades[key] == dict(numerator=successes, denominator=total, rate=successes/total, excluded=0)
+        assert coaching["revision_without_hints"] == 1
+        assert views["all","lld","all"]["coaching"]["grades"]["revision"]["rate"] == 0.5
+        assert views["2026-07","lld","independent"]["coaching"]["grades"]["revision"]["rate"] == 0
+        assert views["2026-12","dsa","assisted"]["coaching"]["grades"]["revision"]["rate"] == 1
+        assert views["2026-07","dsa","assisted"]["coaching"]["grades"]["revision"]["rate"] is None
         assert coaching["solved_by_hints"][1:] == [2, 2, 2]
         assert coaching["limit_reached"] == 2
         assert coaching["unseen_reassessment"]["denominator"] == 3

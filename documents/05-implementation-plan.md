@@ -69,6 +69,14 @@ Codex should implement one small task at a time, validate, record the check and 
 - [x] T48 Extend the offline dashboard and synthetic demo.
 - [x] T49 Verify regression, safety, performance and history integrity.
 
+## P3 — Practice and Revision modes
+
+- [x] T50 Define mode selection, hint-free grading and evidence capture.
+- [x] T51 Validate Revision attempts and combine grades while preserving the independent baseline.
+- [x] T52 Show grades by mode in the dashboard and verify the workflow on synthetic evidence.
+- [x] T53 Require an evidence-based evaluation table after each Revision submission.
+- [x] T54 Verify Revision tables, unsuccessful retries and moving to a new question.
+
 ## Completion log
 
 Add one entry per completed task: task ID, date, changed files, exact checks/commands and outcome, limitations. If a task is blocked, leave it unchecked and explain the blocker. Do not substitute assumed tests for actual execution. Use the simplest implementation satisfying the contract; request approval for scope changes.
@@ -294,3 +302,23 @@ Extended the offline template and synthetic dashboard checks. `python3 verificat
 ### T49 — 2026-12-14
 
 Added `verification/check_p2.py` and annotated the historical A01 intake rule. Ran `python3 verification/check_p0.py`, `python3 verification/dashboard/check.py`, `python3 verification/check_p2.py -v` (10 passed), skill validation, local link validation and `git diff --check`. The headless Chrome 410×920 filter check passed, including empty LLD/assisted and December DSA/assisted. A fresh Codex sandbox run using the max-index transcript and /Users denied passed the permission, deadline and output probes. The timed `javac` and four `java` invocations took 0.286 s and reproduced 1, 0, 0, 0. Verified analysis-only reuse took 1.65 ms on a sample run. The SHA-256 inventory of history matched before and after. Full agent latency targets of 60 s initial and 30 s revision require live coaching measurements. Synthetic checks verify records and helper behavior; natural-language judgment remains agent-driven.
+
+### T50 — 2026-12-14
+
+Updated project routing, the canonical skill, usage, workflow and contracts. Verified the project skill link, reference paths and Practice template default. The skill validator and `git diff --check` passed.
+
+### T51 — 2026-12-14
+
+Added Revision validation and mode-specific grades. Reused Practice-only hint enforcement and kept Revision out of independent metrics. `python3 verification/check_p2.py -v` passed 14 tests, including mode switching, direct DSA and design-only LLD grading, exclusions and correction handling. `python3 verification/check_p0.py` and `git diff --check` passed.
+
+### T52 — 2026-12-14
+
+Added overall, Practice and Revision grades to the offline dashboard. Ran `python3 verification/dashboard/check.py` on 30 synthetic attempts and reconciled 7/22 Practice plus 4/5 Revision to 11/27 overall, with three separate reassessments. Headless Chrome passed filter, empty-state and legacy snapshot checks at 1280 and 390 CSS pixels. P0 checks, all 14 coaching tests, skill validation and `git diff --check` passed. Verified the local dashboard against a temporary progress snapshot. All four existing attempts predate coaching verdicts and stay ungraded. History SHA-256 was unchanged. Conversational mode selection is specified by the skill and was not exercised in a separate live chat.
+
+### T53 — 2026-12-14
+
+Updated the canonical `SKILL.md`, `references/revision.md`, README, workflow and acceptance scenarios. Added DSA and LLD responses with separate outcome and cost judgments. Ran `"$TMPDIR/tmp.iriywtcxOU/bin/python" /Users/tapan/.codex/skills/.system/skill-creator/scripts/quick_validate.py skills/interview-coach`, Python link and whitespace checks, and `git diff --check`. All passed.
+
+### T54 — 2026-12-14
+
+Extended `verification/check_p2.py` to compare both Revision examples with recorded test counts and cost judgments, exercise partial, incorrect and blocked assessments, and check three unsuccessful submissions followed by another question. Fixed the example reader to stop at the next section heading. `python3 verification/check_p2.py` passed all 17 tests. `python3 verification/check_p0.py`, skill validation, the history SHA-256 comparison and `git diff --check` passed. The examples and disposable histories verify evidence and response structure. The no-prompt behavior was checked in the skill instructions and examples only, without a fresh live coaching chat.
