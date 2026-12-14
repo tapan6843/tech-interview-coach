@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-randomized-set-002",
+  "timestamp": "2026-12-13T19:11:35.866935-08:00",
+  "type": "hint",
+  "level": 1,
+  "solution_exposed": false,
+  "content": "Does RandomizedSet need to preserve the order of its elements? Which position in an ArrayList can you remove without shifting any other elements?"
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-randomized-set-003",
+  "observations": [
+    {
+      "observation_id": "dsa-randomized-set-003-invariant_reasoning",
+      "skill_id": "invariant_reasoning",
+      "polarity": "strength",
+      "symptom": "T07 and T08 now return 40 and 2. The moved value gets its new position. When deleting the tail itself, final key deletion removes the temporary mapping.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/randomized-set/attempts/003/reasoning.md",
+        "history/dsa/randomized-set/attempts/003/results.json#T07",
+        "history/dsa/randomized-set/attempts/003/Solution.java"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "After level 1 hint."
+    },
+    {
+      "observation_id": "dsa-randomized-set-003-operation_counting",
+      "skill_id": "operation_counting",
+      "polarity": "strength",
+      "symptom": "Tail deletion avoids moving the suffix.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/randomized-set/attempts/003/reasoning.md",
+        "history/dsa/randomized-set/attempts/003/complexity.json",
+        "history/dsa/randomized-set/attempts/003/Solution.java"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "After level 1 hint."
+    },
+    {
+      "observation_id": "dsa-randomized-set-003-data_structure_selection",
+      "skill_id": "data_structure_selection",
+      "polarity": "strength",
+      "symptom": "Each distinct member occupies one slot after insertion and deletion. A uniform bounded draw therefore gives each member probability 1/n.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/randomized-set/attempts/003/reasoning.md",
+        "history/dsa/randomized-set/attempts/003/Solution.java#getRandom",
+        "history/dsa/randomized-set/attempts/003/Solution.java"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "After level 1 hint."
+    }
+  ]
+}
