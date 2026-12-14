@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "attempt_id": "synthetic-reservation-entity",
+  "user_assessment_verbatim": "The reservation owns its state and transitions. The service forwards requests. Both operations read and write one enum, O(1) time and auxiliary space.",
+  "operations": [
+    {
+      "operation": "confirm",
+      "workload": "single reservation, serial calls",
+      "agent_assessment": {
+        "time_worst": "Theta(1)",
+        "auxiliary_space": "Theta(1)",
+        "derivation": "One state read and at most one write."
+      },
+      "judgment": {
+        "time_accuracy": "correct",
+        "space_accuracy": "correct",
+        "time_justification": "correct",
+        "space_justification": "correct",
+        "constraint_feasibility": "unknown",
+        "optimization_opportunity": "no"
+      }
+    },
+    {
+      "operation": "cancel",
+      "workload": "single reservation, serial calls",
+      "agent_assessment": {
+        "time_worst": "Theta(1)",
+        "auxiliary_space": "Theta(1)",
+        "derivation": "One state read and at most one write."
+      },
+      "judgment": {
+        "time_accuracy": "correct",
+        "space_accuracy": "correct",
+        "time_justification": "correct",
+        "space_justification": "correct",
+        "constraint_feasibility": "unknown",
+        "optimization_opportunity": "no"
+      }
+    }
+  ]
+}

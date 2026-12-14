@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "attempt_id": "synthetic-reservation-flawed",
+  "observations": [
+    {
+      "observation_id": "synthetic-reservation-flawed-states",
+      "skill_id": "state_transition",
+      "polarity": "weakness",
+      "symptom": "Revives cancelled state",
+      "root_cause_hypothesis": "Confirm guard allows cancelled",
+      "evidence_refs": [
+        "verification/lld/flawed/reasoning.md",
+        "verification/lld/flawed/results.json#L01"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "behavioral failure",
+      "independent": null,
+      "notes": "Synthetic input."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-randomized-set-001",
+  "command": "codex sandbox -C <scratch> -P coach -c 'permissions.coach.filesystem={\":root\"=\"read\",\"<scratch>\"=\"write\",\"/Users\"=\"none\",\"<project>\"=\"none\"}' -c 'permissions.coach.network.enabled=false' -- /usr/bin/env -i PATH=/usr/bin:/bin /bin/sh -c 'ulimit -f 64; timeout -k 1 15 javac -J-Xmx128m -proc:none Solution.java TestRunner.java >compile.out 2>compile.err; rc=$?; cat compile.out compile.err; exit \"$rc\"'",
+  "compile": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Solution.java:23: error: cannot find symbol\n        return map.keySet().get(index);\n                           ^\n  symbol:   method get(int)\n  location: interface Set<Integer>\n1 error\n",
+    "truncated": false
+  },
+  "recorded_at": "2026-12-13T16:15:12.297839-08:00",
+  "probe": "Scratch writable, project read/write and sibling write denied, outbound denied, timeout 124, output stopped at 65536 bytes."
+}

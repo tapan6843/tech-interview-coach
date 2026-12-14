@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "validated for stated traces",
+  "sources": [
+    "verification/lld/entity/Reservation.java",
+    "verification/lld/entity/Service.java"
+  ],
+  "version": "v001",
+  "method": "Independent state-transition derivation from the terminal cancellation rule. Compare each accepted flag and resulting state with the table in test-cases.json.",
+  "commands": [
+    "python3 verification/lld/check.py"
+  ],
+  "limitations": [
+    "Two single-threaded traces; other workloads unassessed."
+  ]
+}

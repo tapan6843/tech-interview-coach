@@ -1,0 +1,1 @@
+Set best value and index to zero. Scan left to right, replacing both when the current value is strictly greater than best. Return the best index. Time O(n) because I scan once. Auxiliary space O(1) because I keep two integers and a loop index.

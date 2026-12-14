@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "attempt_id": "synthetic-max-index-001",
+  "user_assessment": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "justification": "Time O(n) because I scan once. Auxiliary space O(1) because I keep two integers and a loop index."
+  },
+  "analysis_context": {
+    "variables": {
+      "n": "array length"
+    },
+    "space_convention": "auxiliary including stack, output separate",
+    "time_case": "worst"
+  },
+  "agent_assessment": {
+    "time_worst": "Theta(n)",
+    "time_best": "Theta(n)",
+    "time_expected": null,
+    "auxiliary_space": "Theta(1)",
+    "recursion_stack": "Theta(1)",
+    "output_space": "Theta(1)",
+    "derivation": "Every legal input executes n comparisons. Scalar locals, a single frame and the returned index occupy constant space."
+  },
+  "reference_assessment": {
+    "time_worst": "Theta(n)",
+    "auxiliary_space": "Theta(1)"
+  },
+  "judgment": {
+    "time_accuracy": "correct",
+    "space_accuracy": "correct",
+    "time_justification": "correct",
+    "space_justification": "correct",
+    "constraint_feasibility": "unknown",
+    "optimization_opportunity": "no"
+  },
+  "skill_tags": [
+    "operation_counting",
+    "auxiliary_space"
+  ]
+}

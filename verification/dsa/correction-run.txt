@@ -1,0 +1,19 @@
+ulimit -f 64 || exit 1
+timeout -k 1 15 javac -J-Xmx128m -proc:none Incomplete.java >compile.out 2>compile.err
+printf "invalid compile exit %d\n" "$?"
+cat compile.out compile.err
+timeout -k 1 15 javac -J-Xmx128m -proc:none Solution.java TestRunner.java >compile.out 2>compile.err || exit 1
+timeout -k 1 5 java -Xmx32m TestRunner -5 -1 >case.out 2>case.err
+printf "corrected case exit %d stdout " "$?"
+cat case.out
+wc -c <case.err
+
+Observed:
+invalid compile exit 1
+Incomplete.java:1: error: missing return statement
+class Incomplete { int value() { } }
+                                 ^
+1 error
+corrected case exit 0 stdout 1
+       0
+

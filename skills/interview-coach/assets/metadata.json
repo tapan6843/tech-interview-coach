@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "attempt_id": null,
+  "problem_id": null,
+  "round": null,
+  "created_at": null,
+  "previous_attempt_id": null,
+  "status": "draft",
+  "agent": null,
+  "model": null,
+  "problem_version": null,
+  "reference_version": null,
+  "test_suite_version": null,
+  "source_paths": [],
+  "exposure": "unknown",
+  "hints": [],
+  "assistance": "none",
+  "self_correction": null,
+  "confirmed_assumptions": [],
+  "translation_status": "pending",
+  "supersedes": null
+}

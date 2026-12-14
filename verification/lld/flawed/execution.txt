@@ -1,0 +1,23 @@
+ulimit -f 64 || exit 1
+timeout -k 1 15 javac -J-Xmx128m -proc:none Reservation.java Service.java TestRunner.java >compile.out 2>compile.err
+rc=$?; printf "compile %d\n" "$rc"; cat compile.out compile.err; [ "$rc" = 0 ] || exit "$rc"
+for actions in "confirm confirm cancel confirm" "cancel cancel confirm"; do
+  timeout -k 1 5 java -Xmx32m TestRunner $actions >case.out 2>case.err
+  printf "%s | exit %d\n" "$actions" "$?"
+  cat case.out; wc -c <case.err
+done
+
+Observed:
+compile 0
+confirm confirm cancel confirm | exit 0
+confirm true confirmed
+confirm false confirmed
+cancel true cancelled
+confirm true confirmed
+       0
+cancel cancel confirm | exit 0
+cancel true cancelled
+cancel false cancelled
+confirm true confirmed
+       0
+

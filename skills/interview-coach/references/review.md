@@ -1,0 +1,15 @@
+# Review from evidence
+
+For each candidate skill, build a working list of distinct eligible problem IDs, the original reasoning or design passage, case or claim evidence, attribution, assistance, and counterevidence. Count a problem once per skill; use a demonstrated opportunity as the denominator. Review successes on the same skill and compare difficulty and demands. Check the user's words against the executed source and validated oracle before describing a root cause. Split DSA, LLD and shared skills. Separate neutral clarification from hints and isolate repeat exposure. A single error can justify a diagnostic exercise. Repeated evidence across diverse independent problems can support a stronger hypothesis. Cite the evidence for the mechanism, its frequency, confidence and limits. Re-evaluate against prior reviews; preserve historical findings even after the skill improves.
+
+## Publish a review
+
+Generate profile/progress.json from the validated history. In profile/learning-profile.md record the as-of timestamp, window, filters, assessed/excluded counts, strengths, isolated observations, recurring weaknesses with denominators and confidence, representative evidence paths and changes since the previous review. List evidence limitations for unobserved skills or mixed suites. With zero attempts write that no baseline is available. Use project-relative evidence paths and the metric-generation timestamp. Save the identical review as a new reviews/YYYY-MM-DD-<unique-id>.md before replacing the current profile. Use exclusive creation for the snapshot and atomic replacement for current reports. On a retry reuse an identical snapshot; never replace a different historical review.
+
+## Write the current focus plan
+
+In profile/focus-plan.md record the as-of date, next review target and evidence window. Rank at most three priorities by severity, frequency per opportunity and persistence. For each, cite distinct problems and confidence, define the target behavior, one concept to study, a deliberate exercise, practice mix and time allocation. State observable success and continue/adjust/retire criteria suited to the user's budget. Compare the previous plan if present. With too little evidence, propose diagnostic practice and state what evidence would justify a priority. Preserve plan context in the associated dated review.
+
+## Independent reassessment
+
+Select a comparable difficulty and ask whether the specific problem is familiar before presenting it. Record seen, unseen or unknown. Give only the statement, constraints and required output. Keep category, targeted skill, prior evidence, suggested steps and reference private during the attempt. Freeze reasoning and complexity before feedback. If assistance is requested, record it and exclude this attempt from independent transfer evidence. Compare with the saved baseline by eligible opportunity; record whether the targeted error recurred and whether independent positive reasoning was observed. Update the next review and plan based on the evidence and preserve earlier snapshots.

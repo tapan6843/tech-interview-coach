@@ -1,0 +1,1 @@
+A service owns the reservation state and enforces each allowed transition. The reservation value represents the state. Each operation takes O(1) time and auxiliary space because the state is a single value.

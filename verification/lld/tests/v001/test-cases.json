@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "suite_id": "v001",
+  "problem_version": "v001",
+  "reference_version": "v001",
+  "generator": "Manual derivation using held, confirmed and terminal cancelled contract",
+  "cases": [
+    {
+      "test_id": "L01",
+      "tags": [
+        "state_transition",
+        "edge_case"
+      ],
+      "input": [
+        "confirm",
+        "confirm",
+        "cancel",
+        "confirm"
+      ],
+      "expected": [
+        "confirm true confirmed",
+        "confirm false confirmed",
+        "cancel true cancelled",
+        "confirm false cancelled"
+      ],
+      "oracle": "Each accepted operation changes state per contract; rejected operations preserve it."
+    },
+    {
+      "test_id": "L02",
+      "tags": [
+        "state_transition",
+        "edge_case"
+      ],
+      "input": [
+        "cancel",
+        "cancel",
+        "confirm"
+      ],
+      "expected": [
+        "cancel true cancelled",
+        "cancel false cancelled",
+        "confirm false cancelled"
+      ],
+      "oracle": "Each accepted operation changes state per contract; rejected operations preserve it."
+    }
+  ]
+}

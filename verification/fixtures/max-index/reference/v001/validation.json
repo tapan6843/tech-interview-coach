@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "method": "Exhaustive enumeration for lengths 1 through 4 over {-1,0,1}, compared with an independently sorted copy.",
+  "commands": [
+    "d=$(mktemp -d) && javac -d \"$d\" verification/fixtures/max-index/reference/v001/*.java && timeout 5 java -Xmx32m -cp \"$d\" Verify"
+  ],
+  "outcome": "120 arrays verified",
+  "limitations": [
+    "Finite enumeration over a small domain."
+  ]
+}

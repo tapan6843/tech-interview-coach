@@ -1,0 +1,20 @@
+ulimit -f 64 || exit 1
+timeout -k 1 15 javac -J-Xmx128m -proc:none Examples.java >compile.out 2>compile.err || exit 1
+for args in "palindrome aba" "palindrome bb" "twoSum 6 3 3" "twoSum 10 1 2 3"; do
+  timeout -k 1 5 java -Xmx32m Examples $args >case.out 2>case.err
+  rc=$?
+  printf "%s | %d | " "$args" "$rc"
+  cat case.out
+  wc -c <case.err
+done
+
+Observed combined supervisor output (last number per case is stderr bytes):
+palindrome aba | 0 | a
+       0
+palindrome bb | 0 | bb
+       0
+twoSum 6 3 3 | 0 | 0,1
+       0
+twoSum 10 1 2 3 | 0 | none
+       0
+

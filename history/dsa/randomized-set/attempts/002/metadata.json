@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-randomized-set-002",
+  "problem_id": "randomized-set",
+  "round": "dsa",
+  "created_at": "2026-12-13T16:44:23.396505-08:00",
+  "previous_attempt_id": "dsa-randomized-set-001",
+  "status": "evaluated",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "problem_version": "v001",
+  "reference_version": "v001",
+  "test_suite_version": "v002",
+  "source_paths": [
+    "history/dsa/randomized-set/attempts/002/Solution.java"
+  ],
+  "exposure": "seen",
+  "hints": [],
+  "assistance": "neutral_clarification",
+  "self_correction": true,
+  "confirmed_assumptions": [
+    "Use list.remove(int index), update the previous last value to the new size minus one, then delete the requested key."
+  ],
+  "translation_status": "verified",
+  "supersedes": null,
+  "translation_notes": "Retain original duplicate and absent guards. Append at pre-insert size. Use put for update and a uniform bounded index for random selection.",
+  "self_correction_evidence": "Learner introduced list indexing after feedback on unsupported key indexing. Removal remains incorrect."
+}

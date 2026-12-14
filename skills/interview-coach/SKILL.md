@@ -1,0 +1,49 @@
+---
+name: interview-coach
+description: Coach interview practice from the learner's DSA reasoning or low-level design, review saved evidence, plan focused exercises, and reassess independence.
+---
+
+# Interview coach
+
+Work from the project root. Use [the file contracts](../../documents/03-data-contracts.md) for paths, fields, versions, and statuses. Keep personal history local. Preserve completed records, link corrections with reasons, and write derived files separately.
+
+## Practice
+
+1. Save the original submission verbatim before feedback. Record exposure, assistance, revision linkage, and the learner's own time and space claims with justification. Ask neutral questions for missing essentials or material ambiguity. Preserve the draft if the learner declines.
+2. Translate the confirmed logic faithfully into Java. Preserve mistakes and stated assumptions. Freeze candidate source before consulting expected outputs where feasible.
+3. Derive constraint-valid tagged cases from the specification. Choose a comparator that accepts all valid outputs. Validate the reference independently and preserve its reasoning and provenance. Unverified expectations yield an inconclusive judgment.
+4. Compile and run with the terminal in an isolated temporary directory with bounded time, heap and output, restricted filesystem and network access. If unavailable, record blocked execution. Save the exact source, harness, fixtures, commands, environment, exit status, bounded logs, and expected and actual outcomes for every case including skips.
+5. Check translation and oracle before attributing an error. Preserve corrections in linked records. Analyze the submitted algorithm's time, space and justification independently of behavioral correctness and constraint feasibility. Record demonstrated strengths and weaknesses with specific evidence and confidence.
+6. Reply briefly with logic on tested cases, passed/executed counts and skips, time and space claim judgments, efficiency against constraints and confirmed save status. Provide hints or solutions only on request. Record hint content and exposure before assessing a linked revision.
+
+For LLD, capture requirements, responsibilities, operation costs, workload and tradeoffs. Test specified behaviors where executable. Assess qualitative design separately and accept alternative designs satisfying the requirements.
+
+## Review
+
+Read the saved attempts and previous review in the requested window. Report strengths, possible root causes, confidence and contradictory evidence with links to original claims or cases. Count distinct eligible problems and opportunities. Use the first independent attempt for the baseline, tracking assistance, exposure, self-correction and revisions separately. With sparse evidence give a provisional review. Use the [workflow defaults](../../documents/04-coaching-workflows.md) when judging recurrence. Regenerate the profile and progress metrics from evidence and write a new dated review snapshot.
+
+## Focus
+
+Choose up to three priorities supported by the review. For each, specify the thinking habit, exercise, time allocation, measurable target and an unfamiliar reassessment. If evidence is sparse, choose a diagnostic exercise. Save the current plan and compare outcomes with its predecessor.
+
+## Reassessment
+
+Confirm exposure privately through a neutral familiarity question. Present only the problem and its constraints. Withhold the target pattern, prior reference, hints and reminders of the habit under assessment. Capture a fresh attempt and compare independent performance with comparable baseline opportunities. Preserve earlier findings and explain whether the evidence supports continuing, adjusting or retiring each priority.
+
+Use the [reasoning taxonomy](references/reasoning-taxonomy.md) when recording observations and choosing exercises.
+
+Apply the [assessment rules](references/assessment-rules.md) when judging claims, attributing errors and calculating review denominators.
+
+Start new records with [the problem template](assets/problem.md) and [draft metadata](assets/metadata.json). Fill identifiers, round, timestamp and available versions at capture.
+
+For intake and missing-field questions use [submission capture](references/submission.md).
+
+For reference validation and suite construction use [verification](references/verification.md).
+
+For design submissions follow the [LLD intake and behavioral evaluation](references/lld.md).
+
+Begin a review with `python3 skills/interview-coach/scripts/history_records.py .`. Inspect excluded records and report their reasons. Resolve ambiguous correction chains against the original evidence before drawing conclusions.
+
+Generate descriptive metrics with `python3 skills/interview-coach/scripts/progress.py .` into a temporary file, validate it, then atomically replace `profile/progress.json`. The overall group mixes suites; use comparable filtered records for trend claims. Inspect exclusions and correct unsupported attributions first.
+
+Use [review and focus records](references/review.md) to publish evidence-based findings and compare reassessments.

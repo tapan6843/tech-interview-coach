@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "attempt_id": "synthetic-max-index-001",
+  "suite_id": "v001",
+  "execution_status": "completed",
+  "commands": [
+    "see verification/fixtures/max-index/tests/v001/execution.txt"
+  ],
+  "environment": {
+    "java_version": "Corretto 21.0.13.1",
+    "os": "Darwin arm64",
+    "heap_mib": 32,
+    "timeout_ms": 5000,
+    "output_bytes_per_stream": 65536
+  },
+  "compile": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "test_id": "T01",
+      "tags": [
+        "standard"
+      ],
+      "input": [
+        1,
+        3,
+        2
+      ],
+      "expected_predicate": {
+        "integer_in": [
+          1
+        ]
+      },
+      "oracle": "All positions attaining the maximum input value.",
+      "actual": 1,
+      "status": "passed",
+      "stdout": "1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_ms": null
+    },
+    {
+      "test_id": "T02",
+      "tags": [
+        "adversarial"
+      ],
+      "input": [
+        -5,
+        -1
+      ],
+      "expected_predicate": {
+        "integer_in": [
+          1
+        ]
+      },
+      "oracle": "All positions attaining the maximum input value.",
+      "actual": 0,
+      "status": "failed",
+      "stdout": "0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_ms": null
+    },
+    {
+      "test_id": "T03",
+      "tags": [
+        "edge_case",
+        "single_element",
+        "min_value"
+      ],
+      "input": [
+        -2147483648
+      ],
+      "expected_predicate": {
+        "integer_in": [
+          0
+        ]
+      },
+      "oracle": "All positions attaining the maximum input value.",
+      "actual": 0,
+      "status": "passed",
+      "stdout": "0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_ms": null
+    },
+    {
+      "test_id": "T04",
+      "tags": [
+        "duplicates",
+        "max_value"
+      ],
+      "input": [
+        2147483647,
+        0,
+        2147483647
+      ],
+      "expected_predicate": {
+        "integer_in": [
+          0,
+          2
+        ]
+      },
+      "oracle": "All positions attaining the maximum input value.",
+      "actual": 0,
+      "status": "passed",
+      "stdout": "0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_ms": null
+    }
+  ],
+  "failure_attribution": "user_logic",
+  "limitations": [
+    "Synthetic fixture",
+    "No per-case time or memory measurement"
+  ],
+  "artifact_paths": [
+    "verification/fixtures/max-index/candidate/Solution.java",
+    "verification/fixtures/max-index/reference/v001/Solution.java",
+    "verification/fixtures/max-index/reference/v001/Verify.java",
+    "verification/fixtures/max-index/reference/v001/approach.md",
+    "verification/fixtures/max-index/reference/v001/validation.json",
+    "verification/fixtures/max-index/submission.md",
+    "verification/fixtures/max-index/tests/v001/TestRunner.java",
+    "verification/fixtures/max-index/tests/v001/execution.txt",
+    "verification/fixtures/max-index/tests/v001/test-cases.json"
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "skipped": 0,
+    "error": 0,
+    "timeout": 0
+  },
+  "artifact_sha256": {
+    "verification/fixtures/max-index/tests/v001/test-cases.json": "ebcec05b837d69d495705e8cb2f024f46de9079dbeb95356be4ec803a5a60c21",
+    "verification/fixtures/max-index/candidate/Solution.java": "08821c52771dddb28117afbfed9c31e5ee30fb5bb03e317cc8582947ce1b19b4",
+    "verification/fixtures/max-index/reference/v001/Solution.java": "7bcadbd3ff88748679d5bd71f03c630b1f29c657846247cd73190f56e511340a",
+    "verification/fixtures/max-index/reference/v001/Verify.java": "f96f1779ba0d99785c2992f1e5bcd9a57aa907380d3c41565968af9106c6a82d",
+    "verification/fixtures/max-index/reference/v001/approach.md": "a64ba7284e0554e02721743afd935b4e077cbd8bbd150c8fa8e706972f30a20b",
+    "verification/fixtures/max-index/reference/v001/validation.json": "e43a8bab9e2dedcf00ef7cddb097429ee6bd4efcd7b29bf3dba013ef74362d56",
+    "verification/fixtures/max-index/submission.md": "e9ee7c1d9111602943c931fcb2f99907bf1c6d42675493de10158ac0cd03b41d",
+    "verification/fixtures/max-index/tests/v001/TestRunner.java": "5629baf8757b2297dc821642c9591b147521ad7122aaab2a8027c1ba1742b660",
+    "verification/fixtures/max-index/tests/v001/execution.txt": "1dc31da0f39da10a9cb382008412a3216e9e4dd365a09ac3372756b26fe2c203"
+  }
+}

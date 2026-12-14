@@ -1,0 +1,36 @@
+Synthetic max-index run on Darwin arm64, Corretto 21.0.13.1. Scratch and project paths below are replay parameters.
+codex sandbox -C <scratch> -P coach -c 'permissions.coach.filesystem={":root"="read","<scratch>"="write","<project>"="none"}' -c 'permissions.coach.network.enabled=false' -- /bin/sh -c 'ulimit -f 64 || exit 1
+timeout -k 1 15 javac -J-Xmx128m -proc:none Solution.java TestRunner.java >compile.out 2>compile.err
+rc=$?
+printf "compile exit %d\n" "$rc"
+cat compile.out compile.err
+[ "$rc" -eq 0 ] || exit "$rc"
+for args in "1 3 2" "-5 -1" "-2147483648" "2147483647 0 2147483647"; do
+  timeout -k 1 5 java -Xmx32m -cp . TestRunner $args >case.out 2>case.err
+  rc=$?
+  printf "args %s exit %d stdout " "$args" "$rc"
+  cat case.out
+  printf "stderr bytes "
+  wc -c <case.err
+done
+timeout -k 1 1 sleep 3
+printf "deadline exit %d\n" "$?"
+yes >limit-probe.out 2>/dev/null
+printf "output limit exit %d bytes " "$?"
+wc -c <limit-probe.out
+if head -c 1 <project>/AGENTS.md >/dev/null; then exit 3; fi'
+
+Observed output
+compile exit 0
+args 1 3 2 exit 0 stdout 1
+stderr bytes        0
+args -5 -1 exit 0 stdout 0
+stderr bytes        0
+args -2147483648 exit 0 stdout 0
+stderr bytes        0
+args 2147483647 0 2147483647 exit 0 stdout 0
+stderr bytes        0
+deadline exit 124
+/bin/sh: line 16: 79669 Filesize limit exceeded: 25   yes > limit-probe.out 2> /dev/null
+output limit exit 153 bytes    65536
+head: <project>/AGENTS.md: Operation not permitted

@@ -1,0 +1,1 @@
+At entry the first element is maximal in the prefix of length one. Each comparison either retains a maximal index or selects a larger element, so after the final comparison the returned index holds a global maximum. The nonempty contract makes initialization legal. A tie may keep either index. Worst-case time is linear and auxiliary space constant.

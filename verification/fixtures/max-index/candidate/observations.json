@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "attempt_id": "synthetic-max-index-001",
+  "observations": [
+    {
+      "observation_id": "max-index-1",
+      "skill_id": "initialization",
+      "polarity": "weakness",
+      "symptom": "Returns index 0 for [-5,-1].",
+      "root_cause_hypothesis": "Zero baseline exceeds all negative inputs.",
+      "attribution": "user_logic",
+      "evidence_refs": [
+        "verification/fixtures/max-index/submission.md",
+        "verification/fixtures/max-index/candidate/Solution.java",
+        "verification/fixtures/max-index/candidate/results.json#T02"
+      ],
+      "confidence": "high",
+      "severity": "behavioral failure",
+      "independent": null,
+      "notes": "Synthetic demonstration; learner independence unknown."
+    },
+    {
+      "observation_id": "max-index-2",
+      "skill_id": "operation_counting",
+      "polarity": "strength",
+      "symptom": "Correctly counts one scan.",
+      "root_cause_hypothesis": "Recognizes one comparison per array element.",
+      "attribution": "user_complexity",
+      "evidence_refs": [
+        "verification/fixtures/max-index/submission.md",
+        "verification/fixtures/max-index/candidate/complexity.json"
+      ],
+      "confidence": "high",
+      "severity": "informational",
+      "independent": null,
+      "notes": "Synthetic demonstration; learner independence unknown."
+    }
+  ]
+}

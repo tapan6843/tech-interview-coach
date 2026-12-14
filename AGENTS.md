@@ -6,9 +6,9 @@ This repository contains approved plans, not a working coach yet. Before editing
 
 The user owns the architecture decisions in `01-prd.md`. Do not introduce a database, backend service, custom execution engine, orchestration framework, cloud storage, or dashboard dependency in P0. The canonical skill must be portable; verify the current coding agent's actual skill discovery and permission mechanism locally before creating any adapter. Do not duplicate the coaching rules across agent integrations.
 
-## Runtime behavior (to be implemented in P0)
+## Runtime behavior
 
-Once the coach skill exists, use its instructions for practice, review, focus and reassessment requests. In practice mode, the user provides the algorithm and their time/space complexity and justification. The agent must not silently repair or optimize the logic, provide unsolicited full solutions, fabricate execution, or attribute its own translation errors to the user. Persist original evidence; give concise attempt feedback and detailed cross-problem coaching only on request. Do not expose references during an independent assessment. No remote upload of personal history without explicit permission.
+For practice, review, focus and reassessment requests, read and follow `skills/interview-coach/SKILL.md` from the repository root. In practice mode, the user provides the algorithm and their time/space complexity and justification. The agent must not silently repair or optimize the logic, provide unsolicited full solutions, fabricate execution, or attribute its own translation errors to the user. Persist original evidence; give concise attempt feedback and detailed cross-problem coaching only on request. Do not expose references during an independent assessment. No remote upload of personal history without explicit permission.
 
 ## Engineering discipline
 

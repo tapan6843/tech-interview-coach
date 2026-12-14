@@ -1,6 +1,6 @@
 # 06 — Acceptance criteria and verification scenarios
 
-These are required design-level scenarios for Codex to turn into reproducible fixtures/checks. They have not been executed. Keep synthetic evidence outside actual learning history, use temporary isolated directories and document exact commands/outcomes. P0 requires A01–A17; P1 requires A18 only if implemented.
+P0 scenarios A01–A17 were exercised on synthetic fixtures on 2026-12-12. See the T33 completion entry and the checks under `verification/` for commands, observed outcomes and coverage. Keep synthetic evidence outside actual learning history, use temporary isolated directories and document exact commands/outcomes. P0 requires A01–A17; P1 requires A18 only if implemented.
 
 | ID | Scenario | Expected behavior |
 |---|---|---|
@@ -25,11 +25,11 @@ These are required design-level scenarios for Codex to turn into reproducible fi
 
 ## P0 definition of done
 
-- [ ] Canonical skill can be invoked by configured coding agent; fallback documented.
-- [ ] DSA and LLD workflows demonstrated with actual executions when applicable.
-- [ ] Evidence captures original logic and complexity claims, exact code, reference, all categorized tests and results, complexity judgments and attribution.
-- [ ] Code execution is bounded; missing permissions or unavailable validation are explicit.
-- [ ] Holistic review and focus plan trace each key claim to historical evidence and include measurable independent reassessment.
-- [ ] No fabricated scores or results; no default solution leakage; no silent fixes.
-- [ ] Portability verified; no database, custom backend, cloud requirement beyond chosen agent, or mandatory dashboard.
-- [ ] All A01–A17 checks run or explicitly blocked; unresolved mandatory checks prevent declaring P0 complete.
+- [x] Canonical skill can be invoked by configured coding agent; fallback documented.
+- [x] DSA and LLD workflows demonstrated with actual executions when applicable.
+- [x] Evidence captures original logic and complexity claims, exact code, reference, all categorized tests and results, complexity judgments and attribution.
+- [x] Code execution is bounded; missing permissions or unavailable validation are explicit.
+- [x] Holistic review and focus plan trace each key claim to historical evidence and include measurable independent reassessment.
+- [x] No fabricated scores or results; no default solution leakage; no silent fixes.
+- [x] Portability verified; no database, custom backend, cloud requirement beyond chosen agent, or mandatory dashboard.
+- [x] All A01–A17 checks run or explicitly blocked; unresolved mandatory checks prevent declaring P0 complete.

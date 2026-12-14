@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-randomized-set-002",
+  "observations": [
+    {
+      "observation_id": "dsa-randomized-set-002-invariant_reasoning",
+      "skill_id": "invariant_reasoning",
+      "polarity": "weakness",
+      "symptom": "T07 removing 20 leaves [10,30,40] with 30 still mapped to 2. Removing 30 deletes 40. Removing 10 leaves 30. T08 removing 1 then 4 leaves [2,3] with 3 mapped to 2, causing the observed exception.",
+      "root_cause_hypothesis": "May overlook shifts after indexed deletion.",
+      "evidence_refs": [
+        "history/dsa/randomized-set/attempts/002/reasoning.md",
+        "history/dsa/randomized-set/attempts/002/results.json#T07",
+        "history/dsa/randomized-set/attempts/002/Solution.java"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "major",
+      "independent": false,
+      "notes": "Revision after first attempt feedback."
+    },
+    {
+      "observation_id": "dsa-randomized-set-002-operation_counting",
+      "skill_id": "operation_counting",
+      "polarity": "weakness",
+      "symptom": "Index lookup alone omits the cost of shifting the remaining suffix.",
+      "root_cause_hypothesis": "May overlook shifts after indexed deletion.",
+      "evidence_refs": [
+        "history/dsa/randomized-set/attempts/002/reasoning.md",
+        "history/dsa/randomized-set/attempts/002/complexity.json",
+        "history/dsa/randomized-set/attempts/002/Solution.java"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "major",
+      "independent": false,
+      "notes": "Revision after first attempt feedback."
+    },
+    {
+      "observation_id": "dsa-randomized-set-002-data_structure_selection",
+      "skill_id": "data_structure_selection",
+      "polarity": "strength",
+      "symptom": "Uniform random index into a dense list selects each represented entry equally when state is valid.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/randomized-set/attempts/002/reasoning.md",
+        "history/dsa/randomized-set/attempts/002/Solution.java#getRandom",
+        "history/dsa/randomized-set/attempts/002/Solution.java"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "Revision after first attempt feedback."
+    },
+    {
+      "observation_id": "dsa-randomized-set-002-auxiliary_space",
+      "skill_id": "auxiliary_space",
+      "polarity": "strength",
+      "symptom": "Correct linear storage for the list and map.",
+      "root_cause_hypothesis": null,
+      "evidence_refs": [
+        "history/dsa/randomized-set/attempts/002/reasoning.md",
+        "history/dsa/randomized-set/attempts/002/complexity.json",
+        "history/dsa/randomized-set/attempts/002/Solution.java"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "Revision after first attempt feedback."
+    }
+  ]
+}

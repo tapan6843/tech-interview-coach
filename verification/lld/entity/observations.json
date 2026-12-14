@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "attempt_id": "synthetic-reservation-entity",
+  "observations": [
+    {
+      "observation_id": "synthetic-reservation-entity-states",
+      "skill_id": "state_transition",
+      "polarity": "strength",
+      "symptom": "Preserves terminal cancellation",
+      "root_cause_hypothesis": "Guards encode allowed predecessor states",
+      "evidence_refs": [
+        "verification/lld/entity/reasoning.md",
+        "verification/lld/entity/results.json#L01"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "informational",
+      "independent": null,
+      "notes": "Synthetic input."
+    }
+  ]
+}

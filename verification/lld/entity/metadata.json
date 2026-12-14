@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "attempt_id": "synthetic-reservation-entity",
+  "problem_id": "reservation",
+  "round": "lld",
+  "created_at": "2026-12-13T02:00:02.710713+00:00",
+  "previous_attempt_id": null,
+  "status": "evaluated",
+  "agent": "Codex",
+  "model": null,
+  "problem_version": "v001",
+  "reference_version": "v001",
+  "test_suite_version": "v001",
+  "source_paths": [
+    "verification/lld/entity/Reservation.java",
+    "verification/lld/entity/Service.java"
+  ],
+  "exposure": "unknown",
+  "hints": [],
+  "assistance": "none",
+  "self_correction": null,
+  "confirmed_assumptions": [],
+  "translation_status": "verified against synthetic design",
+  "supersedes": null
+}

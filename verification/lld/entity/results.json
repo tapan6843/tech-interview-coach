@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "attempt_id": "synthetic-reservation-entity",
+  "suite_id": "v001",
+  "execution_status": "completed",
+  "commands": [
+    "see verification/lld/entity/execution.txt"
+  ],
+  "environment": {
+    "java_version": "Corretto 21.0.13.1",
+    "os": "Darwin arm64",
+    "timeout_ms": 5000,
+    "heap_mib": 32,
+    "output_bytes_per_stream": 65536
+  },
+  "compile": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "artifact_paths": [
+    "verification/lld/entity/Reservation.java",
+    "verification/lld/entity/Service.java",
+    "verification/lld/entity/execution.txt",
+    "verification/lld/tests/v001/TestRunner.java",
+    "verification/lld/tests/v001/reference-validation.json",
+    "verification/lld/submissions.md",
+    "verification/lld/entity/Reservation.java",
+    "verification/lld/entity/Service.java"
+  ],
+  "cases": [
+    {
+      "test_id": "L01",
+      "tags": [
+        "state_transition",
+        "edge_case"
+      ],
+      "input": [
+        "confirm",
+        "confirm",
+        "cancel",
+        "confirm"
+      ],
+      "expected": [
+        "confirm true confirmed",
+        "confirm false confirmed",
+        "cancel true cancelled",
+        "confirm false cancelled"
+      ],
+      "oracle": "Each accepted operation changes state per contract; rejected operations preserve it.",
+      "actual": [
+        "confirm true confirmed",
+        "confirm false confirmed",
+        "cancel true cancelled",
+        "confirm false cancelled"
+      ],
+      "status": "passed",
+      "comparator": "ordered transition trace",
+      "exit_code": 0,
+      "stdout": "confirm true confirmed\nconfirm false confirmed\ncancel true cancelled\nconfirm false cancelled\n",
+      "stderr": "",
+      "duration_ms": null
+    },
+    {
+      "test_id": "L02",
+      "tags": [
+        "state_transition",
+        "edge_case"
+      ],
+      "input": [
+        "cancel",
+        "cancel",
+        "confirm"
+      ],
+      "expected": [
+        "cancel true cancelled",
+        "cancel false cancelled",
+        "confirm false cancelled"
+      ],
+      "oracle": "Each accepted operation changes state per contract; rejected operations preserve it.",
+      "actual": [
+        "cancel true cancelled",
+        "cancel false cancelled",
+        "confirm false cancelled"
+      ],
+      "status": "passed",
+      "comparator": "ordered transition trace",
+      "exit_code": 0,
+      "stdout": "cancel true cancelled\ncancel false cancelled\nconfirm false cancelled\n",
+      "stderr": "",
+      "duration_ms": null
+    }
+  ],
+  "failure_attribution": null,
+  "limitations": [
+    "Synthetic single-threaded fixture."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "error": 0,
+    "timeout": 0
+  },
+  "artifact_sha256": {
+    "verification/lld/tests/v001/test-cases.json": "5b9ffba1e347b23d31b7e00328a23b89a22a4c4a7b728e2dfbb1f701c8993d31",
+    "verification/lld/entity/Reservation.java": "7168b6b49284c07245b9b8fb8d946f8a46171487e32771b6d254c942b2392a55",
+    "verification/lld/entity/Service.java": "61e8d8830ab4be98a200036a65feae8430c4942828a7f5cafce119bd52881012",
+    "verification/lld/entity/execution.txt": "82d4629082587c2454b0f70ea3856b5a94feae62ad41d5cd4840da447b7c52ec",
+    "verification/lld/tests/v001/TestRunner.java": "4f2b2f14abd1081ef52284786f475b4ec398ff420e774e9a3d96066e7658595e",
+    "verification/lld/tests/v001/reference-validation.json": "0deda4093045a82f296a8aaaf75f4d3b43288927dd4fb9b3ccffa544daaae530",
+    "verification/lld/submissions.md": "2381645d5b9a8958d024c535881a2af5b53eaa28e6bd3bcc5d2a62899ef9c627"
+  }
+}
