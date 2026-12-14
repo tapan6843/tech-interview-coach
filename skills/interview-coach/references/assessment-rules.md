@@ -16,6 +16,8 @@ Trace a failing case through specification, oracle, harness, candidate and origi
 
 ## Eligibility and denominators
 
+Grade Practice and Revision using the same verdict rules in the [file contracts](../../../documents/03-data-contracts.md). Count each graded learner submission once for the combined success rate. Exclude Revision from independent baselines even when it is the first saved attempt. A successful approach can earn behavioral credit while missing analysis leaves the submission grade at needs_work.
+
 Group by distinct problem and skill opportunity. For a baseline select the first eligible independent attempt and distinguish unseen from seen or unknown exposure. Keep revisions, assisted attempts and translation retries separate. A neutral clarification supplies no solution information. A hint or exposed solution changes assistance even if the next run passes. Record self-correction only when evidence identifies who corrected what and when.
 
 Publish the numerator, denominator, exclusions and evidence window per metric. Count only assessable claims for accuracy. For each tag, report execution coverage over scheduled cases, pass rate over eligible executed cases, and a macro average of eligible per-problem rates. Give overlapping tags their own denominators. Zero denominator yields null. Document treatment of errors/timeouts and exclude invalid tests. Compare like suites, rounds and assistance levels, or disclose differences. One hundred failures on one problem supply one affected problem for a particular skill.

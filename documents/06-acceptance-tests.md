@@ -41,3 +41,10 @@ P0 scenarios A01–A17 were exercised on synthetic fixtures on 2026-12-12. See t
 - A21. Preserve pre-hint evidence and the third-hint snapshot. A later voluntary success can resolve gaps without rewriting earlier records.
 - A22. Verify artifacts before reuse. Exclude altered evidence. Preserve counts on legacy records and distinguish missing coverage.
 - A23. Reconcile dashboard filters, independent and assisted outcomes, unresolved gaps and post-hint improvement. Benchmark helper costs separately from full coaching latency.
+
+## P3 acceptance
+
+- A24. Start in Practice. Explicit Revision accepts a new question or retry, grades DSA and LLD without hints and records gaps. Switching modes preserves prior assistance and the three-hint ceiling.
+- A25. Reconcile overall and per-mode grades across dashboard filters. Count corrected attempts once. Exclude unavailable grades, preserve the independent baseline and keep reassessment separate.
+- A26. Every Revision attempt returns one evaluation table ending with truthful save status. Check correct, partial, incorrect, omitted, blocked and design-only cases against recorded evidence. Keep grades, diagnoses and hints separate.
+- A27. Repeat an unsuccessful Revision attempt, then submit a different problem directly. Preserve both attempts, start the new problem with its own history, issue no hints and require no confirmation or closure.

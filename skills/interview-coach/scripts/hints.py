@@ -121,8 +121,8 @@ def main():
             response = issue(attempt, args.issue, args.target, args.content, args.requested)
         elif args.solution_exposed:
             meta = load(attempt / "metadata.json")
-            if meta.get("coaching", {}).get("mode") == "reassessment":
-                raise ValueError("Finish independent assessment before exposing a solution")
+            if meta.get("coaching", {}).get("mode") in ("revision", "reassessment"):
+                raise ValueError("Solutions are unavailable in Revision and Reassessment")
             response = publish(problem / "assistance" / "solution.json", {
                 "schema_version": 1, "type": "solution_exposed", "attempt_id": meta["attempt_id"],
                 "timestamp": datetime.now(timezone.utc).isoformat()})

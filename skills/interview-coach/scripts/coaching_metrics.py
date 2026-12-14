@@ -6,6 +6,35 @@ from pathlib import Path
 from hints import LIMIT, event_key, ledger
 
 
+def submission_mode(row):
+    # A corrected evaluation can change the verdict, never the learner's mode.
+    return row["submission_meta"].get("coaching", {}).get("mode")
+
+
+def unassisted(meta):
+    return meta["assistance"] in ("none", "neutral_clarification") and not meta.get("hints")
+
+
+def independent_first(row):
+    meta = row["submission_meta"]
+    return (submission_mode(row) != "revision" and unassisted(meta)
+            and meta["exposure"] == "unseen" and not meta.get("previous_attempt_id"))
+
+
+def grades(covered, rate):
+    values = {"practice": [], "revision": []}
+    for row in covered:
+        mode = submission_mode(row)
+        if mode not in values:
+            continue
+        verdict = row["meta"]["coaching"]["verdict"]
+        status = row["results"]["execution_status"]
+        unavailable = status == "blocked" or (status == "not_executed" and row["meta"]["round"] != "lld")
+        values[mode].append(None if unavailable or verdict == "inconclusive" else verdict == "success")
+    values["overall"] = values["practice"] + values["revision"]
+    return {key: rate(results) for key, results in values.items()}
+
+
 def annotate(root, rows):
     """Resolve lifetime state once before slicing by month, round or assistance."""
     problems = defaultdict(list)
@@ -60,16 +89,14 @@ def outcomes(rows, rate, judgments):
     limit_count = exposed = 0
     gaps = Counter()
     improvement = []
-    unverified = 0
+    unverified = revision_without_hints = 0
     reassessments = []
     for attempts in by_question.values():
         latest = attempts[-1]["coaching_state"]
         for row in attempts:
             coaching = row["meta"]["coaching"]
-            meta = row["submission_meta"]
-            if (coaching["mode"] == "reassessment" and coaching["verdict"] != "inconclusive"
-                    and meta["exposure"] == "unseen" and not meta.get("previous_attempt_id")
-                    and meta["assistance"] in ("none", "neutral_clarification") and not meta["hints"]):
+            if (submission_mode(row) == "reassessment" and coaching["verdict"] != "inconclusive"
+                    and independent_first(row)):
                 reassessments.append(coaching["verdict"] == "success")
                 break
         gaps.update(latest["open_skills"])
@@ -82,12 +109,12 @@ def outcomes(rows, rate, judgments):
             if row["meta"]["coaching"]["verdict"] != "success":
                 continue
             state = row["coaching_state"]
-            meta = row["submission_meta"]
             n = state["hints_before"]
             if state["solution_exposed"]:
                 break
-            if n == 0 and (meta["exposure"] != "unseen" or meta.get("previous_attempt_id")
-                           or meta["assistance"] not in ("none", "neutral_clarification")):
+            if n == 0 and submission_mode(row) == "revision":
+                revision_without_hints += 1
+            elif n == 0 and not independent_first(row):
                 unverified += 1
             elif n <= LIMIT:
                 solved[n] += 1
@@ -103,6 +130,7 @@ def outcomes(rows, rate, judgments):
                     for r in covered]
         omissions[key] = rate(["not_provided" in states for states in eligible if states])
     return {"covered_attempts": len(covered), "questions": len(by_question),
+            "grades": grades(covered, rate), "revision_without_hints": revision_without_hints,
             "recognition": pattern_rate("recognition"), "applicability": pattern_rate("applicability"),
             "omissions": omissions, "solved_by_hints": solved, "unverified_success": unverified,
             "limit_reached": limit_count, "solution_exposed": exposed,

@@ -1,6 +1,6 @@
 # 01 — Product requirements (locked P0)
 
-Status: approved scope from the design discussion; practice policy updated in P2. Proposed numeric review thresholds and file details are defaults, not evidence about the user's abilities.
+Status: approved scope from the design discussion; Practice and Revision modes updated in P3. Proposed numeric review thresholds and file details are defaults, not evidence about the user's abilities.
 
 ## Objective
 
@@ -10,9 +10,9 @@ North-star measure: independent success on unfamiliar problems without repeating
 
 ## User experience
 
-The user supplies a problem statement (or a sufficiently precise reference), plain-English logic or pseudocode, their own time and space complexity, and justification. For LLD the user additionally supplies requirements, object model, responsibilities, behaviors, tradeoffs, and complexity of relevant operations; irrelevant metrics may be explicitly marked not applicable with a reason. The agent asks at most one consolidated neutral clarification when a material ambiguity prevents faithful evaluation, then translates the user's logic into Java, runs independent tests, evaluates it and writes evidence. No user coding is required for this workflow.
+The user supplies a problem statement (or a sufficiently precise reference), plain-English logic or pseudocode, their own time and space complexity, and justification. For LLD the user additionally supplies requirements, object model, responsibilities, behaviors, tradeoffs, and complexity of relevant operations; irrelevant metrics may be explicitly marked not applicable with a reason. Practice allows one neutral clarification for a material ambiguity. Revision grades the available evidence directly. The agent translates the user's logic into Java, runs independent tests, evaluates it and writes evidence. No user coding is required for this workflow.
 
-The agent responds briefly per attempt: correctness/testing status, whether the user's time and space analysis is accurate, efficiency/constraint status, and evidence-save status. In practice, provide one directional hint for an unresolved learner gap, subject to a lifetime maximum of three hints per question. Give full solutions only on explicit request. Keep reassessments hint-free. On review, it synthesizes recurring patterns, supporting evidence, strengths, priorities and a practical improvement plan. The user can request practice, review, focus, or reassessment conversationally.
+The agent reports correctness, testing, time and space analysis, constraint status and evidence-save status briefly per attempt. Practice is the default. Provide one directional hint for an unresolved learner gap in Practice, subject to a lifetime maximum of three hints per question. Give full solutions only on explicit request. Revision grades the learner's submitted approach without hints. Include both modes in overall grading. Keep independent reassessment separate and hint-free. On review, synthesize recurring patterns, supporting evidence, strengths, priorities and a practical improvement plan.
 
 ## P0 requirements
 
