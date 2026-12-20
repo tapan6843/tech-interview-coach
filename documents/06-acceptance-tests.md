@@ -48,3 +48,9 @@ P0 scenarios A01–A17 were exercised on synthetic fixtures on 2026-12-12. See t
 - A25. Reconcile overall and per-mode grades across dashboard filters. Count corrected attempts once. Exclude unavailable grades, preserve the independent baseline and keep reassessment separate.
 - A26. Every Revision attempt returns one evaluation table ending with truthful save status. Check correct, partial, incorrect, omitted, blocked and design-only cases against recorded evidence. Keep grades, diagnoses and hints separate.
 - A27. Repeat an unsuccessful Revision attempt, then submit a different problem directly. Preserve both attempts, start the new problem with its own history, issue no hints and require no confirmation or closure.
+
+## P4 acceptance
+
+- A28. Submit a DSA approach in informal, language-agnostic pseudocode containing syntax shorthand and an intentional logic bug. Preserve exact indentation, operators and comments verbatim in `reasoning.md`; translate faithfully to Java without syntax penalties; verify independent execution, complexity analysis, complexity-only replay reuse and safe Revision table pipe escaping.
+- A29. Submit mixed plain-English and pseudocode with inline pattern/complexity comments and implied operation costs, and exercise an `agent_translation` misread of a pseudocode idiom superseded by a corrected translation. Verify comment wording credit, accurate cost analysis, single-counted grading and zero learner-weakness penalty for translation errors.
+- A30. Submit LLD approaches using pseudocode class/method sketches—both an executable state-transition sketch and an interface-only design-only sketch. Verify multi-file Java compilation/execution for the executable sketch and `not_executed` qualitative handling for the design-only sketch.

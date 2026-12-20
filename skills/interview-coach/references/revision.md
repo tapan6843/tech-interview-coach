@@ -6,7 +6,7 @@ Count learner submissions for this problem across modes, including unsuccessful 
 
 ## Populate the table
 
-- Use the learner's wording or a faithful short summary. Escape literal pipes and flatten line breaks. Keep each assessment to one factual phrase. Omit solution details, suggested changes, corrected bounds and failing inputs.
+- Use the learner's wording or a faithful short summary. For pseudocode approaches, summarize the core steps faithfully on one line, escaping literal pipes (`|` and `||` as `\|` and `\|\|`) and flattening code fences and line breaks so the four-column table stays intact. Keep each assessment to one factual phrase. Omit solution details, suggested changes, corrected bounds and failing inputs. Do not penalize non-semantic pseudocode syntax shorthand in Approach or Design correctness; judge only actual logic/design defects or mark material ambiguities Inconclusive.
 - Copy the saved verdict as **Success**, **Needs work** or **Inconclusive**. Never compute it from the number of green rows. If grading is blocked or unfinished, show **Inconclusive** and retain any supported component judgments.
 - Use ✅ Correct, ❌ Incorrect, 🟡 Partially correct, ⚪ Missing, ⚪ Inconclusive or — Not applicable. For an omitted applicable answer, put “Not provided” in the submission column and mark it Missing. Use Inconclusive for ambiguous, unknown or unassessable evidence. Use Not applicable only for irrelevant dimensions.
 - For DSA show all eight rows below. If pattern recognition and applicability differ, split Pattern into two rows. Assess the actual approach independently of the pattern and performance target. Judge each bound separately from its justification.

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-all-one-001",
+  "observations": [
+    {
+      "observation_id": "O1",
+      "skill_id": "pattern_recognition",
+      "polarity": "strength",
+      "symptom": "HashMap supports tracking multiplicities by key.",
+      "root_cause_hypothesis": "Explicit default zero and increment.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/001/results.json#T03",
+        "history/dsa/all-one/attempts/001/Solution.java"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": true,
+      "notes": "Prior familiarity unknown."
+    },
+    {
+      "observation_id": "O2",
+      "skill_id": "invariant_reasoning",
+      "polarity": "weakness",
+      "symptom": "inc leaves minimum untouched and dec leaves maximum untouched.",
+      "root_cause_hypothesis": "One-sided updates can leave stale keys, also seen on T05, T08 and T09.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/001/results.json#T02",
+        "history/dsa/all-one/attempts/001/Solution.java"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "high",
+      "independent": true,
+      "notes": "Prior familiarity unknown."
+    },
+    {
+      "observation_id": "O3",
+      "skill_id": "complexity_analysis",
+      "polarity": "weakness",
+      "symptom": "Correctly identifies a linear removal scan but gives no workload supporting constant average cost.",
+      "root_cause_hypothesis": "Hashing addresses lookup cost only.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/001/complexity.json",
+        "history/dsa/all-one/attempts/001/Solution.java"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "medium",
+      "independent": true,
+      "notes": "Prior familiarity unknown."
+    },
+    {
+      "observation_id": "O4",
+      "skill_id": "auxiliary_space",
+      "polarity": "strength",
+      "symptom": "Linear storage justified by map entries.",
+      "root_cause_hypothesis": "Constant additional extrema fields.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/001/complexity.json",
+        "history/dsa/all-one/attempts/001/Solution.java"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "none",
+      "independent": true,
+      "notes": "Prior familiarity unknown."
+    }
+  ]
+}

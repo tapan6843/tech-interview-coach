@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-all-one-003",
+  "problem_id": "all-one",
+  "round": "dsa",
+  "created_at": "2026-12-14T13:11:40.274706-08:00",
+  "previous_attempt_id": "dsa-all-one-002",
+  "status": "evaluated",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "problem_version": "v001",
+  "reference_version": "v001",
+  "test_suite_version": "v001",
+  "source_paths": [
+    "history/dsa/all-one/attempts/003/Solution.java"
+  ],
+  "exposure": "seen",
+  "hints": [
+    {
+      "schema_version": 1,
+      "type": "hint",
+      "attempt_id": "dsa-all-one-001",
+      "event_id": "dsa-all-one-hint-1",
+      "level": 1,
+      "target_skill": "invariant_reasoning",
+      "content": "Which updates can change the minimum, and which can change the maximum, even when no key is removed?",
+      "trigger": "automatic",
+      "timestamp": "2026-12-14T20:58:07.835826+00:00",
+      "solution_exposed": false
+    },
+    {
+      "schema_version": 1,
+      "type": "hint",
+      "attempt_id": "dsa-all-one-002",
+      "event_id": "dsa-all-one-hint-2",
+      "level": 2,
+      "target_skill": "invariant_reasoning",
+      "content": "If both keys are still present, what must be true about their counts for the cached maximum to remain valid after a decrement?",
+      "trigger": "automatic",
+      "timestamp": "2026-12-14T21:05:07.021407+00:00",
+      "solution_exposed": false
+    }
+  ],
+  "assistance": "hint",
+  "self_correction": null,
+  "confirmed_assumptions": [
+    "Update both when cached keys match, otherwise max on increment and min on decrement."
+  ],
+  "translation_status": "faithful",
+  "supersedes": null,
+  "coaching": {
+    "mode": "practice",
+    "verdict": "needs_work",
+    "clarification_rounds": 1,
+    "evaluation_ms": null,
+    "pattern": {
+      "wording": "HashMap",
+      "ids": [
+        "hash_lookup"
+      ],
+      "recognition": "correct",
+      "applicability": "correct"
+    },
+    "gaps": [
+      {
+        "skill_id": "invariant_reasoning",
+        "detail": "T08 yields a for both extrema with a=2 and b=1. T12 returns removed c as maximum.",
+        "evidence_refs": [
+          "history/dsa/all-one/attempts/001/reasoning.md",
+          "history/dsa/all-one/attempts/002/reasoning.md",
+          "history/dsa/all-one/attempts/003/reasoning.md",
+          "history/dsa/all-one/attempts/003/Solution.java",
+          "history/dsa/all-one/attempts/003/results.json#T08"
+        ]
+      },
+      {
+        "skill_id": "complexity_analysis",
+        "detail": "Original average O(1) claim remains unsupported. Worst case correct.",
+        "evidence_refs": [
+          "history/dsa/all-one/attempts/001/reasoning.md",
+          "history/dsa/all-one/attempts/002/reasoning.md",
+          "history/dsa/all-one/attempts/003/reasoning.md",
+          "history/dsa/all-one/attempts/003/Solution.java",
+          "history/dsa/all-one/attempts/003/complexity.json"
+        ]
+      }
+    ],
+    "resolved_skills": []
+  }
+}

@@ -77,6 +77,13 @@ Codex should implement one small task at a time, validate, record the check and 
 - [x] T53 Require an evidence-based evaluation table after each Revision submission.
 - [x] T54 Verify Revision tables, unsuccessful retries and moving to a new question.
 
+## P4 — Pseudocode approach support
+
+- [x] T55 Define language-agnostic pseudocode interpretation, syntax tolerance, faithful translation, LLD sketch and Revision table rules in the canonical skill and references (per `documents/ldr/0001-pseudocode-approach-support.md`).
+- [x] T56 Update `README.md`, data contracts, coaching workflows and P4 acceptance criteria (`A28–A30`) while keeping `schema_version: 1` and the dashboard unchanged.
+- [x] T57 Add synthetic pseudocode verification checks (`verification/check_pseudocode.py`) exercising `A28–A30`, real sandboxed Java compilation/execution and link integrity.
+- [x] T58 Run the full verification suite (`check_pseudocode.py`, `check_p0.py`, `check_p2.py`, `dashboard/check.py`, `git diff --check`) and verify zero mutation of personal `history/`.
+
 ## Completion log
 
 Add one entry per completed task: task ID, date, changed files, exact checks/commands and outcome, limitations. If a task is blocked, leave it unchecked and explain the blocker. Do not substitute assumed tests for actual execution. Use the simplest implementation satisfying the contract; request approval for scope changes.
@@ -322,3 +329,7 @@ Updated the canonical `SKILL.md`, `references/revision.md`, README, workflow and
 ### T54 — 2026-12-14
 
 Extended `verification/check_p2.py` to compare both Revision examples with recorded test counts and cost judgments, exercise partial, incorrect and blocked assessments, and check three unsuccessful submissions followed by another question. Fixed the example reader to stop at the next section heading. `python3 verification/check_p2.py` passed all 17 tests. `python3 verification/check_p0.py`, skill validation, the history SHA-256 comparison and `git diff --check` passed. The examples and disposable histories verify evidence and response structure. The no-prompt behavior was checked in the skill instructions and examples only, without a fresh live coaching chat.
+
+### T55–T58 — Pseudocode approach support, 2026-12-19
+
+Captured design decisions in `documents/ldr/0001-pseudocode-approach-support.md` before implementation. Added `skills/interview-coach/references/pseudocode.md` and updated `skills/interview-coach/SKILL.md`, `references/submission.md`, `references/assessment-rules.md`, `references/lld.md`, `references/revision.md`, `README.md`, `documents/03-data-contracts.md`, `documents/04-coaching-workflows.md`, `documents/05-implementation-plan.md`, and `documents/06-acceptance-tests.md`. Kept `schema_version: 1` JSON contracts and the offline dashboard unchanged. Added `verification/check_pseudocode.py` covering skill/link integrity, symlink resolution, and `A28–A30` (including real Corretto 21 `javac`/`java` execution of translated DSA and LLD pseudocode in disposable temporary directories, `save_results.publish`, `reuse_results.reuse`, Revision table pipe escaping, `agent_translation` superseding, and design-only LLD pseudocode). Ran `python3 verification/check_pseudocode.py -v` (4 passed), `python3 verification/check_p0.py`, `python3 verification/check_p2.py -v` (17 passed), `python3 verification/dashboard/check.py`, `git diff --check`, and before/after SHA-256 comparison of `history/` (96 files unchanged). Natural-language/pseudocode understanding in a fresh live coaching chat remains agent-driven.

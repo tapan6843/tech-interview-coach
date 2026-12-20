@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-all-one-003",
+  "observations": [
+    {
+      "observation_id": "O1",
+      "skill_id": "pattern_recognition",
+      "polarity": "strength",
+      "symptom": "HashMap holds key multiplicities as in 001.",
+      "root_cause_hypothesis": "Count updates follow the specified unit changes.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/003/reasoning.md",
+        "history/dsa/all-one/attempts/003/Solution.java",
+        "history/dsa/all-one/attempts/003/results.json#T04"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "Practice after H2. Costs carried forward."
+    },
+    {
+      "observation_id": "O2",
+      "skill_id": "invariant_reasoning",
+      "polarity": "weakness",
+      "symptom": "T08 yields a for both extrema with a=2 and b=1. T12 returns removed c as maximum.",
+      "root_cause_hypothesis": "Equal cached keys are possible with several tied keys. Assigning both to the updated key loses a valid extreme when counts diverge.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/003/reasoning.md",
+        "history/dsa/all-one/attempts/003/Solution.java",
+        "history/dsa/all-one/attempts/003/results.json#T08"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "high",
+      "independent": false,
+      "notes": "Practice after H2. Costs carried forward."
+    },
+    {
+      "observation_id": "O3",
+      "skill_id": "operation_counting",
+      "polarity": "strength",
+      "symptom": "Worst case correctly identified as linear.",
+      "root_cause_hypothesis": "The removal scan remains.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/003/reasoning.md",
+        "history/dsa/all-one/attempts/003/Solution.java",
+        "history/dsa/all-one/attempts/003/complexity.json"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "Practice after H2. Costs carried forward."
+    },
+    {
+      "observation_id": "O4",
+      "skill_id": "complexity_analysis",
+      "polarity": "weakness",
+      "symptom": "Original average O(1) claim remains unsupported. Worst case correct.",
+      "root_cause_hypothesis": "Repeated insertion and removal can trigger scans on half of all calls.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/003/reasoning.md",
+        "history/dsa/all-one/attempts/003/Solution.java",
+        "history/dsa/all-one/attempts/003/complexity.json"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "medium",
+      "independent": false,
+      "notes": "Practice after H2. Costs carried forward."
+    },
+    {
+      "observation_id": "O5",
+      "skill_id": "auxiliary_space",
+      "polarity": "strength",
+      "symptom": "Linear storage for key counts.",
+      "root_cause_hypothesis": "Constant extra fields.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/003/reasoning.md",
+        "history/dsa/all-one/attempts/003/Solution.java",
+        "history/dsa/all-one/attempts/003/complexity.json"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "Practice after H2. Costs carried forward."
+    }
+  ]
+}

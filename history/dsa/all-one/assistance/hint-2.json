@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "type": "hint",
+  "attempt_id": "dsa-all-one-002",
+  "event_id": "dsa-all-one-hint-2",
+  "level": 2,
+  "target_skill": "invariant_reasoning",
+  "content": "If both keys are still present, what must be true about their counts for the cached maximum to remain valid after a decrement?",
+  "trigger": "automatic",
+  "timestamp": "2026-12-14T21:05:07.021407+00:00",
+  "solution_exposed": false
+}

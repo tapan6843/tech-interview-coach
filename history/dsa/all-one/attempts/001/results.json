@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-all-one-001",
+  "suite_id": "v001",
+  "execution_status": "completed",
+  "commands": [
+    "codex sandbox (see transcript.txt)",
+    "set -eu",
+    "ulimit -f 64",
+    "timeout -k 1 10 javac -J-Xmx128m -proc:none Probe.java >probe.out 2>probe.err",
+    "timeout -k 1 4 java -Xmx32m Probe \"$1/.probe-5NGE7V6g\" >>probe.out 2>>probe.err",
+    "if cat \"$1/AGENTS.md\" >/dev/null 2>>probe.err || mktemp -d /private/tmp/check.XXXXXXXX 2>>probe.err; then exit 70; fi",
+    "timeout 1 sleep 2 || test $? = 124",
+    "yes >cap || test $? = 153",
+    "test \"$(wc -c <cap)\" -eq 65536",
+    "cat probe.out probe.err",
+    "timeout -k 1 4 java -version >version 2>&1",
+    "timeout -k 1 4 javac -version >>version 2>&1",
+    "cat version",
+    "timeout -k 1 12 javac -J-Xmx128m -proc:none Solution.java TestRunner.java >compile.out 2>compile.err",
+    "echo compiled",
+    "timeout -k 1 5 java -Xmx32m TestRunner <input >run.out 2>run.err",
+    "echo completed",
+    "cat run.out"
+  ],
+  "environment": {
+    "java_version": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Corretto-21.0.13.1.2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Corretto-21.0.13.1.2 (build 21.0.13.1+2-LTS, mixed mode, sharing)\njavac 21.0.13.1\n",
+    "launcher": "codex 0.177.4",
+    "timeout_ms": 5000,
+    "compile_ms_limit": 12000,
+    "heap_mb": 32,
+    "output_limit_bytes": 65536
+  },
+  "started_after": "2026-12-14T12:57:19-08:00",
+  "recorded_at": "2026-12-14T12:57:45.815628-08:00",
+  "compile": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "exit_code": 0,
+  "artifact_paths": [
+    "history/dsa/all-one/attempts/001/reasoning.md",
+    "history/dsa/all-one/attempts/001/Solution.java",
+    "history/dsa/all-one/tests/v001/TestRunner.java",
+    "history/dsa/all-one/tests/v001/input",
+    "history/dsa/all-one/tests/v001/run.sh",
+    "history/dsa/all-one/tests/v001/test-cases.json",
+    "history/dsa/all-one/reference/v001/approach.md",
+    "history/dsa/all-one/reference/v001/oracle.py",
+    "history/dsa/all-one/reference/v001/validation.json",
+    "verification/sandbox/Probe.java",
+    "history/dsa/all-one/attempts/001/transcript.txt",
+    "history/dsa/all-one/attempts/001/frozen.sha256"
+  ],
+  "cases": [
+    {
+      "test_id": "T01",
+      "tags": [
+        "empty"
+      ],
+      "input": "min max",
+      "expected": [
+        [
+          ""
+        ],
+        [
+          ""
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "",
+        ""
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "[][]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T02",
+      "tags": [
+        "single_element"
+      ],
+      "input": "+a min max",
+      "expected": [
+        [
+          "a"
+        ],
+        [
+          "a"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "",
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T03",
+      "tags": [
+        "standard"
+      ],
+      "input": "+a +b +b max",
+      "expected": [
+        [
+          "b"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "b"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "[b]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T04",
+      "tags": [
+        "duplicates"
+      ],
+      "input": "+a +a -a min max",
+      "expected": [
+        [
+          "a"
+        ],
+        [
+          "a"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "a",
+        "a"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "[a][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T05",
+      "tags": [
+        "empty",
+        "removal"
+      ],
+      "input": "+a -a min max",
+      "expected": [
+        [
+          ""
+        ],
+        [
+          ""
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "",
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T06",
+      "tags": [
+        "state_transition"
+      ],
+      "input": "+a +b -a min max",
+      "expected": [
+        [
+          "b"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "b",
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[b][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T07",
+      "tags": [
+        "ties"
+      ],
+      "input": "+a +b min max",
+      "expected": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "",
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T08",
+      "tags": [
+        "state_transition"
+      ],
+      "input": "+a +a +b -a +a min max",
+      "expected": [
+        [
+          "b"
+        ],
+        [
+          "a"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "a",
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[a][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T09",
+      "tags": [
+        "adversarial"
+      ],
+      "input": "+a +a +a +b +b -a -a max",
+      "expected": [
+        [
+          "b"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T10",
+      "tags": [
+        "removal"
+      ],
+      "input": "+a +a +b -b min max",
+      "expected": [
+        [
+          "a"
+        ],
+        [
+          "a"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "a",
+        "a"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "[a][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T11",
+      "tags": [
+        "reinsertion"
+      ],
+      "input": "+a -a +b max",
+      "expected": [
+        [
+          "b"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T12",
+      "tags": [
+        "ties"
+      ],
+      "input": "+a +b +c -c min max",
+      "expected": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "a",
+        "a"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "[a][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T13",
+      "tags": [
+        "randomized"
+      ],
+      "input": "+a +c +b +d +c -d -a -c +d +b +a -a +b -b -b +c +d +a +a +a min max -c +a +a -d -c +b -a -a +c +b -a -d +d -a +d +c +a +c -d +a min max +a +a -a -a -c -c +a +a +d -d -d +d +c +b +b -b -b +b -d +b min max +d +a +a -a +c -b +d +b +a -a -b +d +a +d -c +c +b +b +a -c min max +c -d -b +b -b -b -d -d -c -d +a +b +a +b +b +c +d -d +c -c min max +d -c +b -c -c -a -d +c +b +d -b -c -b +a +c +b +b +b -c +d min max +c -a +b -d +c -b -a -d +d +a -d -a +a +d -a +d -b +a -c +a min max +c -a -b -a +d +a +b +b +b +d +a +c +a -c +d -b -d -d -d -b min max -d +a +d +b -a -a +a -a +d +d -b +c +d +b +a +d +a -a -a -c min max -c -a +a +a -a -c +c -a -d +a -d -c -a +a -a +c -c +c -a +c min max",
+      "expected": [
+        [
+          "b"
+        ],
+        [
+          "a"
+        ],
+        [
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "c"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "d"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "c",
+          "d"
+        ],
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "c",
+        "b",
+        "c",
+        "a",
+        "c",
+        "a",
+        "c",
+        "a",
+        "c",
+        "a",
+        "d",
+        "a",
+        "c",
+        "b",
+        "c",
+        "b",
+        "c",
+        "a",
+        "d",
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[c][b][c][a][c][a][c][a][c][a][d][a][c][b][c][b][c][a][d][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    },
+    {
+      "test_id": "T14",
+      "tags": [
+        "stress",
+        "removal"
+      ],
+      "input": "+a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a +a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a -a min max",
+      "expected": [
+        [
+          ""
+        ],
+        [
+          ""
+        ]
+      ],
+      "oracle": "reference/v001/oracle.py",
+      "actual": [
+        "",
+        "a"
+      ],
+      "status": "failed",
+      "exit_code": 0,
+      "stdout": "[][a]",
+      "stderr": "",
+      "comparator": "each result belongs to corresponding allowed list"
+    }
+  ],
+  "failure_attribution": "user_logic",
+  "limitations": [
+    "Finite traces in a shared JVM with new objects. No performance threshold. File size signal in transcript is the intentional output control probe."
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 9,
+    "skipped": 0,
+    "error": 0,
+    "timeout": 0
+  },
+  "artifact_sha256": {
+    "history/dsa/all-one/tests/v001/test-cases.json": "39aaa0d188a561eacca732afca7b66fb92f866d8e0c2b8f1fba6ee9cdfd99b57",
+    "history/dsa/all-one/attempts/001/reasoning.md": "6aff403cd8db94f99ce9038950e9c6e1d70451ad19b79bba36db7d36b9a694d8",
+    "history/dsa/all-one/attempts/001/Solution.java": "37564e7bdbb7c6d6631122e43dc19da45fa9bb2d9cb1308ed78342657a883d0d",
+    "history/dsa/all-one/tests/v001/TestRunner.java": "6016882f226d09558dc489700591e534c7813be9cdd600c4ae5620e22353e9db",
+    "history/dsa/all-one/tests/v001/input": "e5dda0d994d95247884147f67e2714d335578ff9edf87c697469d336142adbe6",
+    "history/dsa/all-one/tests/v001/run.sh": "4348648f04de6a1751da73a8a2e0dad4554375e2d387b98ef4febf8f1861141b",
+    "history/dsa/all-one/reference/v001/approach.md": "8938abe0a5660439442ab28e25acafdc6e65f265ece02234dcca4552124d653a",
+    "history/dsa/all-one/reference/v001/oracle.py": "00d46cb6fb30228604ac099c992c9fc7e09d4777763f61ed27caabe28289d1d8",
+    "history/dsa/all-one/reference/v001/validation.json": "b1084cf4e15941740cda893ed628d7b6cfb2699046f062f743bca2864462e26a",
+    "verification/sandbox/Probe.java": "0bd0518d3d39008828aeb0a3b6530815fab91f948e14eb0ef9694846c1bdbd30",
+    "history/dsa/all-one/attempts/001/transcript.txt": "69ae6fda20610c41c2d2c2865edbe461370de0763e81ce002f211fcfb341dc5d",
+    "history/dsa/all-one/attempts/001/frozen.sha256": "bcdc18ff358b7a9ee36fe36942f990dad416446a4009b29995366a0e2bf5f418"
+  }
+}
