@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-all-one-002",
+  "observations": [
+    {
+      "observation_id": "O1",
+      "skill_id": "initialization",
+      "polarity": "strength",
+      "symptom": "The first insertion now supplies a minimum.",
+      "root_cause_hypothesis": "Empty minimum guard covers the first insertion and the tie in T07.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/002/Solution.java",
+        "history/dsa/all-one/attempts/002/results.json#T02"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "Practice after H1. Average claim assessed only as an outstanding item from 001."
+    },
+    {
+      "observation_id": "O2",
+      "skill_id": "invariant_reasoning",
+      "polarity": "weakness",
+      "symptom": "T08 returns a for minimum with a=2 and b=1. T09 returns a for maximum with a=1 and b=2. T05 returns a after removal.",
+      "root_cause_hypothesis": "An occupied cached key can cease to qualify. The maximum guard does not fire on a nonempty stale value.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/002/Solution.java",
+        "history/dsa/all-one/attempts/002/results.json#T09"
+      ],
+      "attribution": "user_logic",
+      "confidence": "high",
+      "severity": "high",
+      "independent": false,
+      "notes": "Practice after H1. Average claim assessed only as an outstanding item from 001."
+    },
+    {
+      "observation_id": "O3",
+      "skill_id": "operation_counting",
+      "polarity": "strength",
+      "symptom": "Worst case correctly stated as linear.",
+      "root_cause_hypothesis": "The earlier scan reasoning still applies.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/002/Solution.java",
+        "history/dsa/all-one/attempts/002/complexity.json"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "Practice after H1. Average claim assessed only as an outstanding item from 001."
+    },
+    {
+      "observation_id": "O4",
+      "skill_id": "complexity_analysis",
+      "polarity": "weakness",
+      "symptom": "Earlier average O(1) claim remains unsupported. The revised worst case is correct.",
+      "root_cause_hypothesis": "Repeated removal scans can dominate a sequence.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/002/Solution.java",
+        "history/dsa/all-one/attempts/002/complexity.json"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "medium",
+      "independent": false,
+      "notes": "Practice after H1. Average claim assessed only as an outstanding item from 001."
+    },
+    {
+      "observation_id": "O5",
+      "skill_id": "auxiliary_space",
+      "polarity": "strength",
+      "symptom": "Linear space for stored counts.",
+      "root_cause_hypothesis": "The empty checks add no growing storage.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/002/Solution.java",
+        "history/dsa/all-one/attempts/002/complexity.json"
+      ],
+      "attribution": "user_complexity",
+      "confidence": "high",
+      "severity": "none",
+      "independent": false,
+      "notes": "Practice after H1. Average claim assessed only as an outstanding item from 001."
+    }
+  ]
+}

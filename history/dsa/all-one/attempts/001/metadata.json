@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-all-one-001",
+  "problem_id": "all-one",
+  "round": "dsa",
+  "created_at": "2026-12-14T12:56:42.012250-08:00",
+  "previous_attempt_id": null,
+  "status": "evaluated",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "problem_version": "v001",
+  "reference_version": "v001",
+  "test_suite_version": "v001",
+  "source_paths": [
+    "history/dsa/all-one/attempts/001/Solution.java"
+  ],
+  "exposure": "unknown",
+  "hints": [],
+  "assistance": "none",
+  "self_correction": null,
+  "confirmed_assumptions": [],
+  "translation_status": "faithful",
+  "supersedes": null,
+  "coaching": {
+    "mode": "practice",
+    "verdict": "needs_work",
+    "clarification_rounds": 0,
+    "evaluation_ms": null,
+    "pattern": {
+      "wording": "HashMap",
+      "ids": [
+        "hash_lookup"
+      ],
+      "recognition": "correct",
+      "applicability": "correct"
+    },
+    "gaps": [
+      {
+        "skill_id": "invariant_reasoning",
+        "detail": "inc leaves minimum untouched and dec leaves maximum untouched.",
+        "evidence_refs": [
+          "history/dsa/all-one/attempts/001/reasoning.md",
+          "history/dsa/all-one/attempts/001/results.json#T02",
+          "history/dsa/all-one/attempts/001/Solution.java"
+        ]
+      },
+      {
+        "skill_id": "complexity_analysis",
+        "detail": "Correctly identifies a linear removal scan but gives no workload supporting constant average cost.",
+        "evidence_refs": [
+          "history/dsa/all-one/attempts/001/reasoning.md",
+          "history/dsa/all-one/attempts/001/complexity.json",
+          "history/dsa/all-one/attempts/001/Solution.java"
+        ]
+      }
+    ],
+    "resolved_skills": []
+  }
+}

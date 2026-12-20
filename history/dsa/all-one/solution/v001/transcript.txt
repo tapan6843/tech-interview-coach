@@ -1,0 +1,28 @@
+codex sandbox -C /private/tmp/coach.Qbb5JHKY -P coach -c 'permissions.coach.filesystem={":root"="read","/private/tmp/coach.Qbb5JHKY"="write","/Users"="none","/Users/tapan/projects/tech-interview-coach"="none"}' -c 'permissions.coach.network.enabled=false' -- /usr/bin/env -i PATH=/usr/bin:/bin /bin/sh run.sh /Users/tapan/projects/tech-interview-coach
+run.sh: line 7: 46930 Filesize limit exceeded: 25   yes > cap
+scratch write allowed
+repository write denied
+outbound socket denied
+cat: /Users/tapan/projects/tech-interview-coach/AGENTS.md: Operation not permitted
+mktemp: mkdtemp failed on /private/tmp/check.Fl7DSo7j: Operation not permitted
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Corretto-21.0.13.1.2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Corretto-21.0.13.1.2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+javac 21.0.13.1
+compiled
+completed
+[][]
+[a][a]
+[b]
+[a][a]
+[][]
+[b][b]
+[a][a]
+[b][a]
+[b]
+[a][a]
+[b]
+[a][a]
+[b][a][d][b][c][a][c][a][c][a][d][a][c][a][c][a][c][b][c][b]
+[][]
+exit 0

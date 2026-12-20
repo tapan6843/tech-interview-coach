@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "type": "hint",
+  "attempt_id": "dsa-all-one-003",
+  "event_id": "dsa-all-one-hint-3",
+  "level": 3,
+  "target_skill": "invariant_reasoning",
+  "content": "If a and b both have count 1 and both caches point to a, which key must getMinKey() return after inc(\"a\")?",
+  "trigger": "automatic",
+  "timestamp": "2026-12-14T21:14:27.448511+00:00",
+  "solution_exposed": false,
+  "learning_opportunities": [
+    {
+      "skill_id": "invariant_reasoning",
+      "detail": "T08 yields a for both extrema with a=2 and b=1. T12 returns removed c as maximum.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/003/reasoning.md",
+        "history/dsa/all-one/attempts/003/Solution.java",
+        "history/dsa/all-one/attempts/003/results.json#T08"
+      ]
+    },
+    {
+      "skill_id": "complexity_analysis",
+      "detail": "Original average O(1) claim remains unsupported. Worst case correct.",
+      "evidence_refs": [
+        "history/dsa/all-one/attempts/001/reasoning.md",
+        "history/dsa/all-one/attempts/002/reasoning.md",
+        "history/dsa/all-one/attempts/003/reasoning.md",
+        "history/dsa/all-one/attempts/003/Solution.java",
+        "history/dsa/all-one/attempts/003/complexity.json"
+      ]
+    }
+  ]
+}

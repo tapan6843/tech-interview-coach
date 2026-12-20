@@ -16,12 +16,23 @@ Send a single message in free text or use this template.
 Type: DSA or LLD
 Question: statement and constraints
 Pattern: techniques identified (optional for LLD)
-Approach: steps or design
+Approach: plain English, pseudocode, or both
 TC: time and reasoning
 SC: space and reasoning
 ```
 
-A technique or rationale stated in your approach counts. The coach records missing answers for the next review and asks at most one clarification for ambiguity that would change the evaluation.
+You can write `Approach` (or a `Pseudocode:` section) in plain English, informal language-agnostic pseudocode (Python-like, Java-like, indented blocks, or fenced code), or a mix of both for DSA and LLD. Syntax shorthand such as untyped variables, `len(a)`, `a[-1]`, or missing semicolons is ignored while logical bugs and implied operation costs are preserved faithfully. A technique or rationale stated in your approach or inline comments counts. The coach records missing answers for the next review and asks at most one clarification for ambiguity that would change the evaluation.
+
+Example DSA pseudocode snippet:
+
+```text
+Approach:
+  // two pointers
+  l = 0, r = len(nums) - 1
+  while l < r:
+    if nums[l] + nums[r] == target: return [l, r]
+    ...
+```
 
 - **Practice LLD.** Provide requirements, object responsibilities, operations, workload and tradeoffs. Include costs and rationale for the important operations. A design-only submission can receive a qualitative review.
 - **Review.** “Review my saved attempts across distinct problems. Show the evidence for recurring strengths and weaknesses.”
@@ -57,6 +68,7 @@ Run the fixture checks from the repository root. The DSA and LLD checks reconcil
 python3 verification/check_p0.py
 python3 verification/dashboard/check.py
 python3 verification/check_p2.py
+python3 verification/check_pseudocode.py
 ```
 
 See [the implementation plan](documents/05-implementation-plan.md) for task status, executed checks and limitations. For the local offline dashboard and synthetic demo, see [dashboard usage](dashboard/README.md).

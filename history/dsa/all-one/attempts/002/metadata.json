@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dsa-all-one-002",
+  "problem_id": "all-one",
+  "round": "dsa",
+  "created_at": "2026-12-14T13:04:27.633813-08:00",
+  "previous_attempt_id": "dsa-all-one-001",
+  "status": "evaluated",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "problem_version": "v001",
+  "reference_version": "v001",
+  "test_suite_version": "v001",
+  "source_paths": [
+    "history/dsa/all-one/attempts/002/Solution.java"
+  ],
+  "exposure": "seen",
+  "hints": [
+    {
+      "schema_version": 1,
+      "type": "hint",
+      "attempt_id": "dsa-all-one-001",
+      "event_id": "dsa-all-one-hint-1",
+      "level": 1,
+      "target_skill": "invariant_reasoning",
+      "content": "Which updates can change the minimum, and which can change the maximum, even when no key is removed?",
+      "trigger": "automatic",
+      "timestamp": "2026-12-14T20:58:07.835826+00:00",
+      "solution_exposed": false
+    }
+  ],
+  "assistance": "hint",
+  "self_correction": null,
+  "confirmed_assumptions": [],
+  "translation_status": "faithful",
+  "supersedes": null,
+  "coaching": {
+    "mode": "practice",
+    "verdict": "needs_work",
+    "clarification_rounds": 0,
+    "evaluation_ms": null,
+    "pattern": {
+      "wording": "HashMap",
+      "ids": [
+        "hash_lookup"
+      ],
+      "recognition": "correct",
+      "applicability": "correct"
+    },
+    "gaps": [
+      {
+        "skill_id": "invariant_reasoning",
+        "detail": "T08 returns a for minimum with a=2 and b=1. T09 returns a for maximum with a=1 and b=2. T05 returns a after removal.",
+        "evidence_refs": [
+          "history/dsa/all-one/attempts/001/reasoning.md",
+          "history/dsa/all-one/attempts/002/reasoning.md",
+          "history/dsa/all-one/attempts/002/Solution.java",
+          "history/dsa/all-one/attempts/002/results.json#T09"
+        ]
+      },
+      {
+        "skill_id": "complexity_analysis",
+        "detail": "Earlier average O(1) claim remains unsupported. The revised worst case is correct.",
+        "evidence_refs": [
+          "history/dsa/all-one/attempts/001/reasoning.md",
+          "history/dsa/all-one/attempts/002/reasoning.md",
+          "history/dsa/all-one/attempts/002/Solution.java",
+          "history/dsa/all-one/attempts/002/complexity.json"
+        ]
+      }
+    ],
+    "resolved_skills": []
+  }
+}

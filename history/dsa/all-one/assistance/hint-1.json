@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "type": "hint",
+  "attempt_id": "dsa-all-one-001",
+  "event_id": "dsa-all-one-hint-1",
+  "level": 1,
+  "target_skill": "invariant_reasoning",
+  "content": "Which updates can change the minimum, and which can change the maximum, even when no key is removed?",
+  "trigger": "automatic",
+  "timestamp": "2026-12-14T20:58:07.835826+00:00",
+  "solution_exposed": false
+}
