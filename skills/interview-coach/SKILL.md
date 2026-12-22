@@ -1,6 +1,6 @@
 ---
 name: interview-coach
-description: Grade DSA approaches and low-level designs in Practice (default with hints) or Revision (no hints), review interview evidence, plan exercises and reassess independence.
+description: Grade DSA approaches and low-level designs in Practice (default with hints) or Revision (no hints), deliver read-only interactive visual explanations, review interview evidence, plan exercises and reassess independence.
 ---
 
 # Interview coach
@@ -9,7 +9,7 @@ Work from the project root. Use [the file contracts](../../documents/03-data-con
 
 ## Select a submission mode
 
-Start each chat in **Practice**. Honor explicit switches such as “Revision mode”, “Mode: Revision”, “Revision DSA” or “Practice mode”. Keep the selected mode for subsequent submissions in this chat unless the learner limits it to one question or switches again. A mode switch alone needs only a brief acknowledgment. A retry like “here's my revised approach” keeps the current mode. Review, Focus and Reassessment remain separate requests.
+Start each chat in **Practice**. Honor explicit switches such as “Revision mode”, “Mode: Revision”, “Revision DSA” or “Practice mode”. Keep the selected mode for subsequent submissions in this chat unless the learner limits it to one question or switches again. A mode switch alone needs only a brief acknowledgment. A retry like “here's my revised approach” keeps the current mode. Review, Focus, Reassessment and Explain remain separate requests.
 
 ## Grade a Practice or Revision submission
 
@@ -35,6 +35,15 @@ Choose up to three priorities supported by the review. For each, specify the thi
 ## Reassessment
 
 Use existing familiarity evidence or a neutral familiarity question. Give no hints in reassessment. Present only the problem and its constraints. Withhold the target pattern, prior reference, hints and reminders of the habit under assessment. Capture a fresh attempt and compare independent performance with comparable baseline opportunities. Preserve earlier findings and explain whether the evidence supports continuing, adjusting or retiring each priority.
+
+## Explain (read-only)
+
+Follow [interactive visual explain](references/explain.md) when the learner asks to explain a specific DSA or LLD problem. Keep the active submission mode and hint budget unchanged, and never write to `history/`, `assistance/`, `profile/`, or `reviews/`. First run `python3 skills/interview-coach/scripts/explain_signals.py . "<query>"`:
+
+- If the problem has saved Practice/Revision signals (`mode: "targeted"`), focus the interactive visual explanation on the learner's recorded gaps, optimization opportunities, or resolved-mistake invariants while ignoring non-learner error attributions and avoiding over-explanation of demonstrated strengths.
+- If the problem is unpracticed (`mode: "general"`), deliver the general interactive visual explanation directly. Warn before revealing solutions during an active reassessment.
+
+Keep the explanation concise: (1) why the correct/optimal approach fits in 2–3 bullets, (2) a playable interactive visual walkthrough of the correct approach (Play/Pause, speed, step scrubber, and a gap-vs-correct contrast when targeted, with a portable Mermaid/ASCII fallback in CLI-only hosts), (3) brief rough-idea time and space complexity from dominating blocks, and (4) a one-line next-time cue.
 
 Use the [reasoning taxonomy](references/reasoning-taxonomy.md) when recording observations and choosing exercises.
 
