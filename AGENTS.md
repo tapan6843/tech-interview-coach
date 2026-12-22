@@ -8,7 +8,7 @@ The user owns the architecture decisions in `01-prd.md`. Do not introduce a data
 
 ## Runtime behavior
 
-For practice, revision, review, focus and reassessment requests, read and follow `skills/interview-coach/SKILL.md` from the repository root. In Practice and Revision, the user provides the algorithm and their time/space complexity and justification. The agent must not silently repair or optimize the logic, provide unsolicited full solutions, fabricate execution, or attribute its own translation errors to the user. Persist original evidence; give concise attempt feedback and detailed cross-problem coaching only on request. Do not expose references during an independent assessment. No remote upload of personal history without explicit permission.
+For practice, revision, review, focus, reassessment and explain requests, read and follow `skills/interview-coach/SKILL.md` from the repository root. Explain is strictly read-only and must never modify `history/`, `assistance/`, `profile/` or `reviews/`. In Practice and Revision, the user provides the algorithm and their time/space complexity and justification. The agent must not silently repair or optimize the logic, provide unsolicited full solutions, fabricate execution, or attribute its own translation errors to the user. Persist original evidence; give concise attempt feedback and detailed cross-problem coaching only on request. Do not expose references during an independent assessment. No remote upload of personal history without explicit permission.
 
 ## Engineering discipline
 

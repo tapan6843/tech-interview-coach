@@ -6,7 +6,7 @@ A local-first reasoning coach for data structures and algorithms (DSA) and low-l
 
 Open a chat in this project and select `interview-coach` in the skill picker. In Codex CLI or the IDE, type `$interview-coach`. The project link `.agents/skills/interview-coach` points to the canonical `skills/interview-coach/` directory. If the picker hasn't refreshed, restart Codex.
 
-Project instructions in `AGENTS.md` also route practice, revision, review, focus and reassessment to `skills/interview-coach/SKILL.md`. In another coding agent, explicitly ask it to read that file and follow the requested mode. Python 3.9+ supports the local evidence helpers. Use a JDK supporting the submitted source and a verified sandbox for execution. The bundled fixtures use Java 21.
+Project instructions in `AGENTS.md` also route practice, revision, review, focus, reassessment and explain to `skills/interview-coach/SKILL.md`. In another coding agent, explicitly ask it to read that file and follow the requested mode. Python 3.9+ supports the local evidence helpers. Use a JDK supporting the submitted source and a verified sandbox for execution. The bundled fixtures use Java 21.
 
 **Practice** is the default in a new chat. Say `Revision mode` or include `Mode: Revision` with your submission to get a grade without hints. Say `Practice mode` to switch back. Editing an answer keeps the current mode.
 
@@ -38,6 +38,7 @@ Approach:
 - **Review.** “Review my saved attempts across distinct problems. Show the evidence for recurring strengths and weaknesses.”
 - **Focus.** “Use my review to plan three 30-minute practice sessions.”
 - **Reassess.** “Give me an unfamiliar problem to reassess my current focus.” Exposure and assistance are recorded.
+- **Explain (read-only).** “Explain `all-one`” or “Explain subsets.” Renders a concise, playable interactive visual walkthrough of the correct DSA or LLD approach (why it fits, animated state/pointer/queue/recursion/component stepper, brief rough-idea TC/SC, and a one-line cue). When you have already practiced or revised the problem, it focuses on your saved gaps without modifying `history/` or `assistance/`; when unpracticed, it gives a clean general walkthrough. See [interactive visual explain](skills/interview-coach/references/explain.md).
 
 Expect one verified result with pattern, approach, test counts, time, space and save status. In Practice, a gap can trigger one automatic hint. Requested and automatic hints share a three-hint budget per question across chats. At hint three the coach saves open gaps for review. Voluntary revisions still receive evaluation. Independent reassessments are hint-free.
 
@@ -54,6 +55,7 @@ The tested macOS route uses the Codex sandbox with a disposable write directory,
 ```sh
 python3 skills/interview-coach/scripts/history_records.py .
 python3 skills/interview-coach/scripts/progress.py .
+python3 skills/interview-coach/scripts/explain_signals.py . <problem>
 ```
 
 ## Portability and privacy
@@ -69,6 +71,7 @@ python3 verification/check_p0.py
 python3 verification/dashboard/check.py
 python3 verification/check_p2.py
 python3 verification/check_pseudocode.py
+python3 verification/check_explain.py
 ```
 
 See [the implementation plan](documents/05-implementation-plan.md) for task status, executed checks and limitations. For the local offline dashboard and synthetic demo, see [dashboard usage](dashboard/README.md).

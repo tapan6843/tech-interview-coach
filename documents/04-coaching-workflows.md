@@ -26,6 +26,15 @@ For each priority, explain the specific thinking habit to change, the concept to
 
 Choose genuinely unfamiliar or user-confirmed unseen problems, avoid revealing category/hints/reference, capture logic and complexity as usual. Mark uncertain exposure unknown. Evaluate targeted skills without prompting the specific thinking habit during the assessment. Contrast against baseline at similar difficulty. A default retirement rule is independent demonstration across at least 5 unseen opportunities (4/5 or better, with no repeated target error in the latest successful cases); use confidence and diversity, not a single numeric cutoff. Keep historical evidence even after a weakness improves. Repeated familiar problems are useful for practice, not independent transfer proof.
 
+## Explain (read-only)
+
+On an explicit request to explain a specific DSA or LLD problem (see [LDR-0002](ldr/0002-interactive-visual-explain.md) and [interactive visual explain](../skills/interview-coach/references/explain.md)), keep the active Practice/Revision mode and three-hint budget unchanged and never write to `history/`, `assistance/`, `profile/`, or `reviews/`. Inspect saved history read-only via `skills/interview-coach/scripts/explain_signals.py` before answering:
+
+- **Practiced or revised with signals (`targeted`):** Focus the explanation on the learner's verified gaps, failed test cases, complexity errors/omissions, optimization opportunities, or resolved-mistake reinforcement, excluding non-learner error attributions (`agent_translation`, `test_oracle`, `infrastructure`, `uncertain`) and skipping over-explanation of demonstrated strengths.
+- **Not yet practiced (`general`):** Follow the general explanation flow directly without fabricating prior history. Warn before revealing solutions during an active reassessment, and remind learners that viewing an explanation makes future attempts `seen` rather than unseen transfer.
+
+Keep explanations concise and visual: (1) why the correct/optimal approach or design fits the problem in 2–3 bullets, (2) a playable interactive visual simulation of the correct approach (Play/Pause, speed, step scrubber, and a gap-vs-correct contrast when targeted—animating pointers, BFS queues, recursion trees + call stacks, DP tables, linked structures, or LLD component/state flows, with a portable Mermaid/ASCII fallback in CLI-only hosts), (3) brief rough-idea time and space complexity from the dominating building blocks, and (4) a one-line next-time cue.
+
 ## Taxonomy (initial stable skill IDs)
 
 Shared: `problem_comprehension`, `decomposition`, `assumption_validation`, `counterexample_thinking`, `boundary_reasoning`, `state_modeling`, `invariant_reasoning`, `complexity_analysis`, `tradeoff_reasoning`, `self_correction`, `communication`, `optimization_reasoning`.
